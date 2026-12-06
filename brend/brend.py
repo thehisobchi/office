@@ -283,6 +283,13 @@ var brandWebsiteURL = 'https://thehisobchi.uz/';
 '''
 TH_VER = ('1.0.' + os.environ['GITHUB_RUN_NUMBER']) if os.environ.get('GITHUB_RUN_NUMBER', '').isdigit() else '0.0.0'
 BJS = BJS.replace('@@THV@@', TH_VER)
+# ---------- 5a. THLotin: kirill <-> lotin tugmalari («Ko'rib chiqish» bo'limi) ----------
+sys.path.insert(0, HERE); import thlotin_brend
+_tjs, _tcss, _tn = thlotin_brend.qoy(COOL)
+BJS += _tjs
+p = os.path.join(COOL, 'branding.css'); t = rd(p)
+if 'th-lotin-q' not in t: wr(p, t + _tcss)
+for _k, _v in _tn.items(): plus('THLotin ' + _k, _v)
 wr(os.path.join(COOL, 'branding.js'), BJS); plus('branding.js'); plus('versiya ' + TH_VER)
 
 # ---------- 6. Hisobot ----------
