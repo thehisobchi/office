@@ -30,6 +30,13 @@ jobs:
           New-Item -Path "HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\AppModelUnlock" -Force | Out-Null
           New-ItemProperty -Path "HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\AppModelUnlock" -Name "AllowDevelopmentWithoutDevLicense" -PropertyType DWord -Value 1 -Force | Out-Null
 
+      - name: Virtual xotira (pagefile 8-20 GB) — npm o'rnatishdagi «Committing semi space failed» xatosiga qarshi
+        uses: al-cheb/configure-pagefile-action@v1.4
+        with:
+          minimum-size: 8GB
+          maximum-size: 20GB
+          disk-root: "C:"
+
       - name: Node.js 22 (oxirgi muvaffaqiyatli yig'ishdagi versiya)
         uses: actions/setup-node@v4
         with:
@@ -138,7 +145,7 @@ jobs:
           ./engine/solenv/bin/run-msys2 ./autogen.sh > /c/tools/online-autogen.log 2>&1 || { tail -60 /c/tools/online-autogen.log; exit 1; }
           ./engine/solenv/bin/run-msys2 ./configure --enable-windowsapp --with-app-name='THE HISOBCHI Office' --with-vendor='THE HISOBCHI' --with-lo-builddir='/c/ordo/engine' --with-lo-path='C:\ordo\engine\instdir' --with-info-url=https://thehisobchi.uz/ > /c/tools/online-configure.log 2>&1 || { tail -80 /c/tools/online-configure.log; exit 1; }
           tail -15 /c/tools/online-configure.log
-          export NODE_OPTIONS=--max-old-space-size=8192; node -v; npm -v
+          export NODE_OPTIONS=--max-old-space-size=8192 npm_config_maxsockets=4 UV_THREADPOOL_SIZE=2; node -v; npm -v; wmic pagefile list /format:list 2>/dev/null | tr -d '\r' | grep -E 'AllocatedBaseSize|Name' || true
           ok=0; for u in 1 2 3; do ./engine/solenv/bin/run-msys2 make -C browser > /c/tools/browser.log 2>&1 && { ok=1; break; }; echo "browser make: $u-urinish xato, qayta uriniladi"; tail -5 /c/tools/browser.log; rm -rf browser/node_modules; sleep 20; done; [ "$ok" = 1 ] || { tail -80 /c/tools/browser.log; exit 1; }
           tail -10 /c/tools/browser.log
           # Brend: THE HISOBCHI Office belgisi va fayl ma'lumotlari (dastur faylining o'zi uchun)

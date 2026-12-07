@@ -58,8 +58,10 @@ JS = r'''
 		function yakun(aniq) {
 			if (tamom) return; tamom = true;
 			map.fire = aF; dl._onSearchNotFoundMsg = aN;
-			// har bir topilgan almashtirish bitta «bekor qilish» qadami; topilmaganlari qadam qoldirmaydi
-			xabar(tugadi, 0);   // bitta tugma bilan bekor qilish keyingi bosqichda (Office ichidagi skript orqali)
+			// har bir topilgan «hammasini almashtirish» matn va jadvalda bitta «bekor qilish» qadami; topilmaganlari qadam qoldirmaydi.
+			// Shuning uchun «Bekor qilish» tugmasi aynan shuncha qadam orqaga qaytaradi (taqdimotda qadamlar soni aniq emas — tugma chiqmaydi).
+			var tur = dl._docType, n = (aniq && (tur === 'text' || tur === 'spreadsheet')) ? Math.max(0, qoidalar.length - topilmadi) : 0;
+			xabar(tugadi, n);
 		}
 		map.fire = function (t) { if (t === 'search') return this; return aF.apply(this, arguments); };
 		dl._onSearchNotFoundMsg = function (m) {
