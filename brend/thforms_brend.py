@@ -78,6 +78,7 @@ JS = r'''
 		var yoq = {}, tamom = false, aF = map.fire, aN = dl._onSearchNotFoundMsg;
 		function yakun() {
 			if (tamom) return; tamom = true; map.fire = aF; dl._onSearchNotFoundMsg = aN;
+			app.socket.sendMessage('uno .uno:GoToStartOfDoc');   // «hammasini topish» qoldirgan ko'p bo'lakli belgilashni olib tashlaydi (aks holda keyingi almashtirishlar faqat belgilangan joyda ishlaydi)
 			tayyor(F.filter(function (f) { return !yoq[f[0]]; }));
 		}
 		map.fire = function (t) { if (t === 'search') return this; return aF.apply(this, arguments); };

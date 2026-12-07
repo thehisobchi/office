@@ -34,7 +34,7 @@ JS = r'''
 			var q = document.createElement('div'); q.className = 'th-yangi-t';
 			var u = document.createElement('button'); u.type = 'button'; u.textContent = ru() ? 'Отменить' : 'Bekor qiliş';
 			u.addEventListener('click', function () {
-				var k = 0; (function bir() { if (k++ >= n) return; app.socket.sendMessage('uno .uno:Undo'); setTimeout(bir, 120); })();
+				var k = 0; (function bir() { if (k++ >= n) return; app.socket.sendMessage('uno .uno:Undo'); setTimeout(bir, 60); })();
 				if (d.parentNode) d.parentNode.removeChild(d);
 			});
 			q.appendChild(u); d.appendChild(q);
@@ -51,26 +51,40 @@ JS = r'''
 		}));
 	}
 	var BELGI = 'THLotinOxiri';   // hech qachon topilmaydigan so'rov: uning javobi eng oxirida keladi
+	// hujjatning «bekor qilish» ro'yxati uzunligi (Office'dan so'raladi; javob kelmasa -1)
+	function undoSoni(cb) {
+		var dl = app.map._docLayer, a = dl._onCommandValuesMsg, tug = false;
+		function bitir(n) { if (tug) return; tug = true; dl._onCommandValuesMsg = a; cb(n); }
+		dl._onCommandValuesMsg = function (m) {
+			var s = String(m), k = s.indexOf('{');
+			if (k >= 0 && s.indexOf('actions') >= 0) {
+				try { var j = JSON.parse(s.slice(k)); if (j && Array.isArray(j.actions) && (!j.commandName || j.commandName === '.uno:Undo')) { bitir(j.actions.length); return; } } catch (e) {}
+			}
+			return a ? a.apply(this, arguments) : undefined;
+		};
+		app.socket.sendMessage('commandvalues command=.uno:Undo');
+		setTimeout(function () { bitir(-1); }, 3000);
+	}
 	function ishla(kalit, tugadi) {
 		var map = window.app && app.map, dl = map && map._docLayer; if (!map || !app.socket || !dl) return;
-		var qoidalar = Q[kalit], topilmadi = 0, tamom = false;
-		var aF = map.fire, aN = dl._onSearchNotFoundMsg;
-		function yakun(aniq) {
-			if (tamom) return; tamom = true;
-			map.fire = aF; dl._onSearchNotFoundMsg = aN;
-			// har bir topilgan «hammasini almashtirish» matn va jadvalda bitta «bekor qilish» qadami; topilmaganlari qadam qoldirmaydi.
-			// Shuning uchun «Bekor qilish» tugmasi aynan shuncha qadam orqaga qaytaradi (taqdimotda qadamlar soni aniq emas — tugma chiqmaydi).
-			var tur = dl._docType, n = (aniq && (tur === 'text' || tur === 'spreadsheet')) ? Math.max(0, qoidalar.length - topilmadi) : 0;
-			xabar(tugadi, n);
-		}
-		map.fire = function (t) { if (t === 'search') return this; return aF.apply(this, arguments); };
-		dl._onSearchNotFoundMsg = function (m) {
-			if (String(m).indexOf(BELGI) >= 0) { setTimeout(function () { yakun(true); }, 100); return; }
-			topilmadi++;
-		};
-		qoidalar.forEach(function (r) { yubor(r[0], r[1]); });
-		yubor(BELGI, '');
-		setTimeout(function () { yakun(false); }, 15000);   // zaxira: javob kelmasa, bekor qilish tugmasisiz yakunlanadi
+		undoSoni(function (n0) {
+			var qoidalar = Q[kalit], tamom = false;
+			var aF = map.fire, aN = dl._onSearchNotFoundMsg;
+			function yakun(aniq) {
+				if (tamom) return; tamom = true;
+				map.fire = aF; dl._onSearchNotFoundMsg = aN;
+				// «Bekor qilish» tugmasi o'girishdan oldingi va keyingi «bekor qilish» ro'yxati farqicha qadam qaytaradi.
+				// Ro'yxat to'lib qolsa (100 qadam) yoki javob kelmasa — tugma chiqmaydi (foydalanuvchining oldingi ishiga tegmaslik uchun).
+				undoSoni(function (n1) { xabar(tugadi, (aniq && n0 >= 0 && n1 > n0 && n1 < 100) ? n1 - n0 : 0); });
+			}
+			map.fire = function (t) { if (t === 'search') return this; return aF.apply(this, arguments); };
+			dl._onSearchNotFoundMsg = function (m) {
+				if (String(m).indexOf(BELGI) >= 0) { setTimeout(function () { yakun(true); }, 300); return; }
+			};
+			qoidalar.forEach(function (r) { yubor(r[0], r[1]); });
+			yubor(BELGI, '');
+			setTimeout(function () { yakun(false); }, 15000);   // zaxira: javob kelmasa, bekor qilish tugmasisiz yakunlanadi
+		});
 	}
 	function tanlov() {
 		if (document.querySelector('.th-lotin-t')) return;
