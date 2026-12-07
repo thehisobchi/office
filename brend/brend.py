@@ -290,6 +290,13 @@ BJS += _tjs
 p = os.path.join(COOL, 'branding.css'); t = rd(p)
 if 'th-lotin-q' not in t: wr(p, t + _tcss)
 for _k, _v in _tn.items(): plus('THLotin ' + _k, _v)
+# ---------- 5a2. THForms: rasmiy hujjat shablonlari va to'ldirish oynasi (THDocs «Qo'shish» bo'limi) ----------
+import thforms_brend
+_fjs, _fcss, _fn = thforms_brend.qoy(COOL)
+BJS += _fjs
+p = os.path.join(COOL, 'branding.css'); t = rd(p)
+if 'th-forms-q' not in t: wr(p, t + _fcss)
+for _k, _v in _fn.items(): plus('THForms ' + _k, _v)
 wr(os.path.join(COOL, 'branding.js'), BJS); plus('branding.js'); plus('versiya ' + TH_VER)
 
 # ---------- 5b. O'zbek imlo lug'ati (lotin, yangi alifbo, kirill) va o'zbek tili standart til ----------
