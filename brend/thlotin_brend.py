@@ -34,13 +34,13 @@ JS = r'''
 			var q = document.createElement('div'); q.className = 'th-yangi-t';
 			var u = document.createElement('button'); u.type = 'button'; u.textContent = ru() ? 'Отменить' : 'Bekor qiliş';
 			u.addEventListener('click', function () {
-				var k = 0; (function bir() { if (k++ >= n) return; app.socket.sendMessage('uno .uno:Undo'); setTimeout(bir, 60); })();
+				var k = 0, m = window.app && app.map; (function bir() { if (k++ >= n || !m) return; (asl || m.sendUnoCommand).call(m, '.uno:Undo'); setTimeout(bir, 150); })();   // asboblar panelidagi «Bekor qilish» yo'li
 				if (d.parentNode) d.parentNode.removeChild(d);
 			});
 			q.appendChild(u); d.appendChild(q);
 		}
 		document.body.appendChild(d);
-		setTimeout(function () { if (d.parentNode) d.parentNode.removeChild(d); }, n > 0 ? 12000 : 4000);
+		setTimeout(function () { if (d.parentNode) d.parentNode.removeChild(d); }, n > 0 ? 30000 : 4000);   // 12 soniya kamlik qildi: foydalanuvchi natijani ko'rib ulgurmay tugma yo'qolardi
 	}
 	function yubor(izla, alm) {
 		app.socket.sendMessage('uno .uno:ExecuteSearch ' + JSON.stringify({
@@ -81,7 +81,7 @@ JS = r'''
 			dl._onSearchNotFoundMsg = function (m) {
 				if (String(m).indexOf(BELGI) >= 0) { setTimeout(function () { yakun(true); }, 300); return; }
 			};
-			qoidalar.forEach(function (r) { yubor(r[0], r[1]); });
+			qoidalar.forEach(function (r) { for (var i = 0, k = r[0].length > 1 ? 4 : 1; i < k; i++) yubor(r[0], r[1]); });   // Office «Hammasini almashtirish» bir paragrafda ba'zi mosliklarni o'tkazib yuboradi (07.12.2026: [BOSHLANISH] → [БОСҲЛАНИСҲ]); qoidalar idempotent, takror zarar qilmaydi
 			yubor(BELGI, '');
 			setTimeout(function () { yakun(false); }, 15000);   // zaxira: javob kelmasa, bekor qilish tugmasisiz yakunlanadi
 		});

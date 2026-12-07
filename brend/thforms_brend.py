@@ -107,6 +107,7 @@ JS = r'''
 				: 'Bu hujjatda töldiriladigan joy topilmadi. Yangi hujjat yaratişda THE HISOBCHI şablonlaridan birini tanlang.';
 			q.appendChild(p0);
 		}
+		var RUN = {"AMAL QILISH MUDDATI": "Срок действия", "ARIZA SANASI": "Дата заявления", "ASOS HUJJATI": "Документ-основание", "BETARAF": "Воздержались", "BOSHLANISH SANASI": "Дата начала", "BO‘LIM": "Отдел", "BO‘SHATISH ASOSI": "Основание увольнения", "BUYRUQ RAQAMI": "Номер приказа", "BUYRUQ SANASI": "Дата приказа", "HISOBDAN CHIQARISH SABABI": "Причина списания", "HUJJAT RAQAMI": "Номер документа", "ISH YILI DAVRI": "Рабочий год (период)", "ISHONCHLI SHAXS F.I.SH.": "Ф.И.О. доверенного лица", "ISHONCHLI SHAXS JSHSHIR": "ПИНФЛ доверенного лица", "JAMI SUMMA": "Общая сумма", "JAMI SUMMA SO‘Z BILAN": "Общая сумма прописью", "KOMISSIYA A’ZOLARI": "Члены комиссии", "KOMISSIYA RAISI": "Председатель комиссии", "KORXONA MANZILI": "Адрес организации", "KORXONA NOMI": "Название организации", "KORXONA STIR": "ИНН организации", "KUN TARTIBI MASALASI": "Вопрос повестки дня", "KVORUM": "Кворум", "MAS’UL SHAXS": "Ответственное лицо", "MODDA RAQAMI": "Номер статьи", "MODDIY JAVOBGAR SHAXS": "Материально ответственное лицо", "OYLIK MAOSH": "Месячный оклад", "PASPORT MA’LUMOTLARI": "Паспортные данные", "QAROR MAZMUNI": "Содержание решения", "QARSHI": "Против", "RAHBAR F.I.SH.": "Ф.И.О. руководителя", "RAHBAR LAVOZIMI": "Должность руководителя", "SANA": "Дата", "SHAHAR": "Город", "SHARTNOMA RAQAMI": "Номер договора", "SHARTNOMA SANASI": "Дата договора", "SHARTNOMA TURI": "Вид договора", "SINOV MUDDATI": "Испытательный срок", "TA’SISCHILAR VA ULUSHLARI": "Учредители и их доли", "TA’TIL KUNLARI": "Дни отпуска", "TA’TIL TURI": "Вид отпуска", "TUGASH SANASI": "Дата окончания", "VAKOLATLAR": "Полномочия", "XODIM F.I.SH.": "Ф.И.О. работника", "XODIM JSHSHIR": "ПИНФЛ работника", "XODIM LAVOZIMI": "Должность работника", "YIG‘ILISH KOTIBI": "Секретарь собрания", "YIG‘ILISH RAISI": "Председатель собрания", "YOQLAB": "За"};   // ruscha oynada maydon nomlari ham ruscha (07.12.2026: sarlavha ruscha, maydonlar o'zbekcha edi)
 		var kirish = [], qism = null, guruhNom = { k: R ? 'Организация' : 'Korxona', h: R ? 'Документ' : 'Hujjat', b: R ? 'Данные документа' : 'Hujjat ma’lumotlari' };
 		var royxat = document.createElement('div'); royxat.className = 'th-forms-r';
 		['k', 'h', 'b'].forEach(function (g) {
@@ -118,7 +119,7 @@ JS = r'''
 				var i = document.createElement('input'); i.type = 'text'; i.placeholder = (R ? 'Например: ' : 'Masalan: ') + f[1];
 				if (g === 'k' && S[f[0]]) i.value = S[f[0]];
 				i.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); toldir(); } if (e.key === 'Escape') yop(); });
-				if (!R) sp.textContent = yangi(sp.textContent); l.appendChild(sp); l.appendChild(i); royxat.appendChild(l); kirish.push([f, i]);
+				if (!R) sp.textContent = yangi(sp.textContent); else if (RUN[f[0].slice(1, -1)]) sp.textContent = RUN[f[0].slice(1, -1)]; l.appendChild(sp); l.appendChild(i); royxat.appendChild(l); kirish.push([f, i]);
 			});
 		});
 		q.appendChild(royxat);

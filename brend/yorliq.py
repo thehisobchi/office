@@ -42,6 +42,166 @@ def yangila_qosh():
     t = t.replace(b, 'else if (s == L"THYANGILA")\n        {\n            thYangila();\n        }\n        ' + b, 1)
     print('yangila: THYANGILA xabari qo\'shildi')
 yangila_qosh()
+
+# ---------- Vazifalar paneli: THDocs, THSheets, THSlides alohida guruh va o'z belgisi bilan (07.12.2026) ----------
+# Har turdagi hujjat o'z oynasiga tushadi; oynaga Windows guruhlash identifikatori (AppUserModelID) va o'z belgisi beriladi.
+# Yorliqlarda ham xuddi shu identifikator (ornatuvchi.iss). Manba kutilganidan farq qilsa, bu qism qo'yilmaydi va jurnalga yoziladi.
+VAZIFA = r"""
+#include <shellapi.h>
+#include <propkey.h>
+#include <propvarutil.h>
+#pragma comment(lib, "propsys.lib")
+"""
+VAZIFA_FN = r"""// THE HISOBCHI: hujjat turi fayl kengaytmasidan: 1 THDocs, 2 THSheets, 3 THSlides, 0 boshqa.
+static int thKindOfUri(const std::string& uri)
+{
+    std::string u = uri;
+    const auto q = u.find_first_of("?#");
+    if (q != std::string::npos)
+        u = u.substr(0, q);
+    const auto d = u.find_last_of('.');
+    if (d == std::string::npos)
+        return 0;
+    std::string e = u.substr(d + 1);
+    for (auto& c : e)
+        c = static_cast<char>(tolower(static_cast<unsigned char>(c)));
+    static const char* const docs[] = { "odt", "ott", "fodt", "docx", "docm", "dotx", "dotm", "doc", "dot", "rtf", "txt", "wpd", "sxw", "odm", "htm", "html" };
+    static const char* const sheets[] = { "ods", "ots", "fods", "xlsx", "xlsm", "xltx", "xltm", "xls", "xlt", "xlsb", "csv", "tsv", "sxc", "dbf" };
+    static const char* const slides[] = { "odp", "otp", "fodp", "pptx", "pptm", "potx", "potm", "ppt", "pot", "pps", "ppsx", "sxi" };
+    for (const char* x : docs)
+        if (e == x)
+            return 1;
+    for (const char* x : sheets)
+        if (e == x)
+            return 2;
+    for (const char* x : slides)
+        if (e == x)
+            return 3;
+    return 0;
+}
+
+static std::map<int, HWND> thKindWindows;
+static std::map<HWND, int> thWindowKinds;
+
+// Oynani vazifalar panelida o'z guruhiga (THDocs / THSheets / THSlides) o'tkazadi va unga o'sha dastur belgisini beradi.
+static void thMarkWindow(HWND hWnd, int kind)
+{
+    static const wchar_t* const sfx[] = { L"", L".Docs", L".Sheets", L".Slides" };
+    static const wchar_t* const nom[] = { L"", L"THDocs", L"THSheets", L"THSlides" };
+    static const wchar_t* const arg[] = { L"", L"--new=writer", L"--new=calc", L"--new=impress" };
+    if (!hWnd || kind < 1 || kind > 3)
+        return;
+    thKindWindows[kind] = hWnd;
+    thWindowKinds[hWnd] = kind;
+    wchar_t exe[MAX_PATH + 1] = { 0 };
+    GetModuleFileNameW(nullptr, exe, MAX_PATH);
+    std::wstring dir(exe);
+    dir = dir.substr(0, dir.find_last_of(L'\\'));
+    const std::wstring ico = dir.substr(0, dir.find_last_of(L'\\')) + L"\\belgi\\" + nom[kind] + L".ico";
+    IPropertyStore* ps = nullptr;
+    if (SUCCEEDED(SHGetPropertyStoreForWindow(hWnd, IID_PPV_ARGS(&ps))) && ps)
+    {
+        const std::wstring id = std::wstring(appUserModelId.c_str()) + sfx[kind];
+        const std::wstring cmd = L"\"" + std::wstring(exe) + L"\" " + arg[kind];
+        const std::wstring ir = ico + L",0";
+        PROPVARIANT v;
+        if (SUCCEEDED(InitPropVariantFromString(cmd.c_str(), &v)))
+        {
+            ps->SetValue(PKEY_AppUserModel_RelaunchCommand, v);
+            PropVariantClear(&v);
+        }
+        if (SUCCEEDED(InitPropVariantFromString(nom[kind], &v)))
+        {
+            ps->SetValue(PKEY_AppUserModel_RelaunchDisplayNameResource, v);
+            PropVariantClear(&v);
+        }
+        if (SUCCEEDED(InitPropVariantFromString(ir.c_str(), &v)))
+        {
+            ps->SetValue(PKEY_AppUserModel_RelaunchIconResource, v);
+            PropVariantClear(&v);
+        }
+        if (SUCCEEDED(InitPropVariantFromString(id.c_str(), &v)))
+        {
+            ps->SetValue(PKEY_AppUserModel_ID, v);
+            PropVariantClear(&v);
+        }
+        ps->Commit();
+        ps->Release();
+    }
+    const HICON big = static_cast<HICON>(LoadImageW(nullptr, ico.c_str(), IMAGE_ICON, GetSystemMetrics(SM_CXICON), GetSystemMetrics(SM_CYICON), LR_LOADFROMFILE));
+    const HICON ikon2 = static_cast<HICON>(LoadImageW(nullptr, ico.c_str(), IMAGE_ICON, GetSystemMetrics(SM_CXSMICON), GetSystemMetrics(SM_CYSMICON), LR_LOADFROMFILE));
+    if (big)
+        SendMessageW(hWnd, WM_SETICON, ICON_BIG, reinterpret_cast<LPARAM>(big));
+    if (ikon2)
+        SendMessageW(hWnd, WM_SETICON, ICON_SMALL, reinterpret_cast<LPARAM>(ikon2));
+}
+
+static WindowState& getOrCreateTabbedWindow();
+static WindowState& createTabbedWindow(const POINT* titleBarPoint);
+
+// Yangi ochilayotgan hujjat o'z turidagi oynaga tushadi: THDocs hujjatlari bir oynada, THSheets boshqasida, THSlides uchinchisida.
+static WindowState& thTabbedWindowFor(const std::string& uri, DocumentMode mode)
+{
+    const int kind = (mode == DocumentMode::STARTER || mode == DocumentMode::WELCOME) ? 0 : thKindOfUri(uri);
+    if (kind == 0)
+        return getOrCreateTabbedWindow();
+    const auto it = thKindWindows.find(kind);
+    if (it != thKindWindows.end())
+    {
+        WindowState* w = findWindow(it->second);
+        const auto k = thWindowKinds.find(it->second);
+        if (w && w->isTabbed && !w->isFullScreen && k != thWindowKinds.end() && k->second == kind)
+        {
+            tabbedWindow = w->hWnd;
+            return *w;
+        }
+    }
+    // Faqat bosh sahifa ochiq turgan, hali turga ega bo'lmagan oyna shu turga o'tadi (yangi oyna ochilmaydi).
+    WindowState* cur = findWindow(tabbedWindow);
+    if (cur && cur->isTabbed && !cur->isFullScreen && thWindowKinds.find(cur->hWnd) == thWindowKinds.end())
+    {
+        bool faqatBosh = true;
+        for (int tabId : cur->tabIds)
+        {
+            const DocumentTab* t = findTab(tabId);
+            if (t && t->mode != DocumentMode::STARTER)
+                faqatBosh = false;
+        }
+        if (faqatBosh)
+        {
+            thMarkWindow(cur->hWnd, kind);
+            return *cur;
+        }
+    }
+    WindowState& w = createTabbedWindow(nullptr);
+    thMarkWindow(w.hWnd, kind);
+    return w;
+}
+
+"""
+def vazifa_qosh():
+    global t
+    if 'thTabbedWindowFor' in t:
+        print('vazifa: allaqachon qo\'shilgan'); return True
+    a = '#include "windows.hpp"\n'
+    b = re.search(r'\n(// [^\n]*\n)*static WindowState& getOrCreateTabbedWindow\(\)\n\{', t)
+    c = 'tabbedTarget ? tabbedTarget : &getOrCreateTabbedWindow()'
+    kerak = [('windows.hpp', t.count(a) == 1), ('getOrCreateTabbedWindow', bool(b)), ('openCOOLWindow chaqiruvi', t.count(c) == 1),
+             ('createTabbedWindow(const POINT* titleBarPoint = nullptr)', 'static WindowState& createTabbedWindow(const POINT* titleBarPoint = nullptr)' in t),
+             ('DocumentMode::STARTER', 'DocumentMode::STARTER' in t), ('appUserModelId', 'static std::wstring appUserModelId;' in t),
+             ('isTabbed', '.isTabbed' in t or '->isTabbed' in t), ('findTab', 'static DocumentTab* findTab(int tabId)' in t)]
+    yoq = [n for n, ok in kerak if not ok]
+    if yoq:
+        print('VAZIFA PANELI QO\'YILMADI — manbada topilmadi: ' + ', '.join(yoq))
+        i = t.find('getOrCreateTabbedWindow'); print(t[max(0, i - 600): i + 900] if i >= 0 else '(getOrCreateTabbedWindow yo\'q)')
+        return False
+    t = t.replace(a, a + VAZIFA, 1)
+    i = b.start() + 1
+    t = t[:i] + VAZIFA_FN + t[i:]
+    t = t.replace(c, 'tabbedTarget ? tabbedTarget : &thTabbedWindowFor(filenameAndUri.uri, mode)', 1)
+    print('vazifa: hujjat turlari alohida oynada va vazifalar panelida alohida guruhda')
+    return True
+VAZIFA_OK = vazifa_qosh()
 if 'thResolveArg' in t:
     open(p, 'w', encoding='utf-8', newline='').write(t)
     print('yorliq: allaqachon qo\'shilgan'); sys.exit(0)

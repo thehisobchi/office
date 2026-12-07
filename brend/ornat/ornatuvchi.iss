@@ -44,14 +44,14 @@ Source: "THSheets.ico"; DestDir: "{app}\belgi"; Flags: ignoreversion
 Source: "THSlides.ico"; DestDir: "{app}\belgi"; Flags: ignoreversion
 
 [Icons]
-Name: "{autoprograms}\{#Nom}"; Filename: "{app}\{#Exe}"
-Name: "{autoprograms}\THDocs"; Filename: "{app}\{#Exe}"; Parameters: "--new=writer"; IconFilename: "{app}\belgi\THDocs.ico"
-Name: "{autoprograms}\THSheets"; Filename: "{app}\{#Exe}"; Parameters: "--new=calc"; IconFilename: "{app}\belgi\THSheets.ico"
-Name: "{autoprograms}\THSlides"; Filename: "{app}\{#Exe}"; Parameters: "--new=impress"; IconFilename: "{app}\belgi\THSlides.ico"
-Name: "{autodesktop}\{#Nom}"; Filename: "{app}\{#Exe}"
-Name: "{autodesktop}\THDocs"; Filename: "{app}\{#Exe}"; Parameters: "--new=writer"; IconFilename: "{app}\belgi\THDocs.ico"
-Name: "{autodesktop}\THSheets"; Filename: "{app}\{#Exe}"; Parameters: "--new=calc"; IconFilename: "{app}\belgi\THSheets.ico"
-Name: "{autodesktop}\THSlides"; Filename: "{app}\{#Exe}"; Parameters: "--new=impress"; IconFilename: "{app}\belgi\THSlides.ico"
+Name: "{autoprograms}\{#Nom}"; Filename: "{app}\{#Exe}"; AppUserModelID: "THE HISOBCHI.{#Nom}"
+Name: "{autoprograms}\THDocs"; Filename: "{app}\{#Exe}"; Parameters: "--new=writer"; IconFilename: "{app}\belgi\THDocs.ico"; AppUserModelID: "THE HISOBCHI.{#Nom}.Docs"
+Name: "{autoprograms}\THSheets"; Filename: "{app}\{#Exe}"; Parameters: "--new=calc"; IconFilename: "{app}\belgi\THSheets.ico"; AppUserModelID: "THE HISOBCHI.{#Nom}.Sheets"
+Name: "{autoprograms}\THSlides"; Filename: "{app}\{#Exe}"; Parameters: "--new=impress"; IconFilename: "{app}\belgi\THSlides.ico"; AppUserModelID: "THE HISOBCHI.{#Nom}.Slides"
+Name: "{autodesktop}\{#Nom}"; Filename: "{app}\{#Exe}"; AppUserModelID: "THE HISOBCHI.{#Nom}"
+Name: "{autodesktop}\THDocs"; Filename: "{app}\{#Exe}"; Parameters: "--new=writer"; IconFilename: "{app}\belgi\THDocs.ico"; AppUserModelID: "THE HISOBCHI.{#Nom}.Docs"
+Name: "{autodesktop}\THSheets"; Filename: "{app}\{#Exe}"; Parameters: "--new=calc"; IconFilename: "{app}\belgi\THSheets.ico"; AppUserModelID: "THE HISOBCHI.{#Nom}.Sheets"
+Name: "{autodesktop}\THSlides"; Filename: "{app}\{#Exe}"; Parameters: "--new=impress"; IconFilename: "{app}\belgi\THSlides.ico"; AppUserModelID: "THE HISOBCHI.{#Nom}.Slides"
 
 [Registry]
 ; Fayl turlari: hujjat — THDocs, jadval — THSheets, taqdimot — THSlides (har biri o'z belgisi bilan)
