@@ -48,6 +48,7 @@ yangila_qosh()
 # Yorliqlarda ham xuddi shu identifikator (ornatuvchi.iss). Manba kutilganidan farq qilsa, bu qism qo'yilmaydi va jurnalga yoziladi.
 VAZIFA = r"""
 #include <shellapi.h>
+#include <shobjidl.h>
 #include <propkey.h>
 #include <propvarutil.h>
 #pragma comment(lib, "propsys.lib")
@@ -101,7 +102,14 @@ static void thMarkWindow(HWND hWnd, int kind)
     IPropertyStore* ps = nullptr;
     if (SUCCEEDED(SHGetPropertyStoreForWindow(hWnd, IID_PPV_ARGS(&ps))) && ps)
     {
-        const std::wstring id = std::wstring(appUserModelId.c_str()) + sfx[kind];
+        std::wstring asos = L"THE HISOBCHI.THE HISOBCHI Office";
+        PWSTR joriy = nullptr;
+        if (SUCCEEDED(GetCurrentProcessExplicitAppUserModelID(&joriy)) && joriy)
+        {
+            asos = joriy;
+            CoTaskMemFree(joriy);
+        }
+        const std::wstring id = asos + sfx[kind];
         const std::wstring cmd = L"\"" + std::wstring(exe) + L"\" " + arg[kind];
         const std::wstring ir = ico + L",0";
         PROPVARIANT v;
@@ -138,6 +146,8 @@ static void thMarkWindow(HWND hWnd, int kind)
 
 static WindowState& getOrCreateTabbedWindow();
 static WindowState& createTabbedWindow(const POINT* titleBarPoint);
+static WindowState* findWindow(HWND hWnd);
+static DocumentTab* findTab(int tabId);
 
 // Yangi ochilayotgan hujjat o'z turidagi oynaga tushadi: THDocs hujjatlari bir oynada, THSheets boshqasida, THSlides uchinchisida.
 static WindowState& thTabbedWindowFor(const std::string& uri, DocumentMode mode)
@@ -184,19 +194,20 @@ def vazifa_qosh():
     if 'thTabbedWindowFor' in t:
         print('vazifa: allaqachon qo\'shilgan'); return True
     a = '#include "windows.hpp"\n'
-    b = re.search(r'\n(// [^\n]*\n)*static WindowState& getOrCreateTabbedWindow\(\)\n\{', t)
+    b = re.search(r'\nstatic HWND tabbedWindow = 0;\n', t)
     c = 'tabbedTarget ? tabbedTarget : &getOrCreateTabbedWindow()'
-    kerak = [('windows.hpp', t.count(a) == 1), ('getOrCreateTabbedWindow', bool(b)), ('openCOOLWindow chaqiruvi', t.count(c) == 1),
+    kerak = [('windows.hpp', t.count(a) == 1), ('tabbedWindow e\'loni', bool(b)), ('getOrCreateTabbedWindow', 'static WindowState& getOrCreateTabbedWindow()' in t), ('openCOOLWindow chaqiruvi', t.count(c) == 1),
              ('createTabbedWindow(const POINT* titleBarPoint = nullptr)', 'static WindowState& createTabbedWindow(const POINT* titleBarPoint = nullptr)' in t),
-             ('DocumentMode::STARTER', 'DocumentMode::STARTER' in t), ('appUserModelId', 'static std::wstring appUserModelId;' in t),
+             ('DocumentMode::STARTER', 'DocumentMode::STARTER' in t), ('DocumentMode::WELCOME', 'DocumentMode::WELCOME' in t), ('isFullScreen', 'isFullScreen' in t), ('tabIds', 'tabIds' in t), 
              ('isTabbed', '.isTabbed' in t or '->isTabbed' in t), ('findTab', 'static DocumentTab* findTab(int tabId)' in t)]
     yoq = [n for n, ok in kerak if not ok]
     if yoq:
         print('VAZIFA PANELI QO\'YILMADI — manbada topilmadi: ' + ', '.join(yoq))
-        i = t.find('getOrCreateTabbedWindow'); print(t[max(0, i - 600): i + 900] if i >= 0 else '(getOrCreateTabbedWindow yo\'q)')
+        i = t.find('tabbedWindow'); print(t[max(0, i - 600): i + 900] if i >= 0 else '(getOrCreateTabbedWindow yo\'q)')
         return False
     t = t.replace(a, a + VAZIFA, 1)
-    i = b.start() + 1
+    b = re.search(r'\nstatic HWND tabbedWindow = 0;\n', t)   # qo'shimcha #include lardan keyin o'rin qayta topiladi (07.12.2026: eski o'rin siljib, kod funksiya ichiga tushgan edi)
+    i = b.end()
     t = t[:i] + VAZIFA_FN + t[i:]
     t = t.replace(c, 'tabbedTarget ? tabbedTarget : &thTabbedWindowFor(filenameAndUri.uri, mode)', 1)
     print('vazifa: hujjat turlari alohida oynada va vazifalar panelida alohida guruhda')
