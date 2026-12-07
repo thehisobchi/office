@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- THE HISOBCHI Office: o'zbek imlo lug'ati -->
+<oor:data xmlns:oor="http://openoffice.org/2001/registry" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+<dependency file="main"/>
+<oor:component-data xmlns:oor="http://openoffice.org/2001/registry" xmlns:xs="http://www.w3.org/2001/XMLSchema" oor:name="Linguistic" oor:package="org.openoffice.Office">
+ <node oor:name="General">
+  <prop oor:name="DefaultLocale" oor:type="xs:string"><value>uz-UZ</value></prop>
+ </node>
+ <node oor:name="ServiceManager">
+    <node oor:name="Dictionaries">
+        <node oor:name="HunSpellDic_uz-UZ" oor:op="fuse">
+            <prop oor:name="Locations" oor:type="oor:string-list"><value>vnd.sun.star.expand:$BRAND_BASE_DIR/share/dictionaries/dict-uz/uz_UZ.aff vnd.sun.star.expand:$BRAND_BASE_DIR/share/dictionaries/dict-uz/uz_UZ.dic</value></prop>
+            <prop oor:name="Format" oor:type="xs:string"><value>DICT_SPELL</value></prop>
+            <prop oor:name="Locales" oor:type="oor:string-list"><value>uz-UZ</value></prop>
+        </node>
+        <node oor:name="HunSpellDic_uz-UZ-yangi" oor:op="fuse">
+            <prop oor:name="Locations" oor:type="oor:string-list"><value>vnd.sun.star.expand:$BRAND_BASE_DIR/share/dictionaries/dict-uz/uz_UZ_yangi.aff vnd.sun.star.expand:$BRAND_BASE_DIR/share/dictionaries/dict-uz/uz_UZ_yangi.dic</value></prop>
+            <prop oor:name="Format" oor:type="xs:string"><value>DICT_SPELL</value></prop>
+            <prop oor:name="Locales" oor:type="oor:string-list"><value>uz-UZ</value></prop>
+        </node>
+        <node oor:name="HunSpellDic_uz-Cyrl-UZ" oor:op="fuse">
+            <prop oor:name="Locations" oor:type="oor:string-list"><value>vnd.sun.star.expand:$BRAND_BASE_DIR/share/dictionaries/dict-uz/uz_UZ_Cyrl.aff vnd.sun.star.expand:$BRAND_BASE_DIR/share/dictionaries/dict-uz/uz_UZ_Cyrl.dic</value></prop>
+            <prop oor:name="Format" oor:type="xs:string"><value>DICT_SPELL</value></prop>
+            <prop oor:name="Locales" oor:type="oor:string-list"><value>uz-Cyrl-UZ uz-UZ</value></prop>
+        </node>
+    </node>
+ </node>
+</oor:component-data>
+</oor:data>

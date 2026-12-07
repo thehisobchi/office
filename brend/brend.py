@@ -292,6 +292,17 @@ if 'th-lotin-q' not in t: wr(p, t + _tcss)
 for _k, _v in _tn.items(): plus('THLotin ' + _k, _v)
 wr(os.path.join(COOL, 'branding.js'), BJS); plus('branding.js'); plus('versiya ' + TH_VER)
 
+# ---------- 5b. O'zbek imlo lug'ati (lotin, yangi alifbo, kirill) va o'zbek tili standart til ----------
+_ild = os.path.join(HERE, 'imlo')
+_rel = os.path.dirname(os.path.abspath(COOL))
+_dd = os.path.join(_rel, 'share', 'dictionaries'); _rg = os.path.join(_rel, 'share', 'registry')
+if os.path.isdir(_dd) and os.path.isdir(_rg):
+    shutil.copytree(os.path.join(_ild, 'dict-uz'), os.path.join(_dd, 'dict-uz'), dirs_exist_ok=True)
+    shutil.copy(os.path.join(_ild, 'uzbek.xcd'), os.path.join(_rg, 'uzbek.xcd'))
+    plus("o'zbek imlo lug'ati")
+else:
+    print("OGOHLANTIRISH: share/dictionaries topilmadi, imlo lug'ati qo'shilmadi")
+
 # ---------- 6. Hisobot ----------
 qoldi = {}
 for r, d, fs in os.walk(COOL):
