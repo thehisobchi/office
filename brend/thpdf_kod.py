@@ -36,7 +36,7 @@ static std::wstring thPdfKichik(std::wstring s)
     return s;
 }
 
-static void thPdfQosh(const std::wstring& y) { std::lock_guard<std::mutex> l(thPdfMx); thPdfQosh(y); }
+static void thPdfQosh(const std::wstring& y) { std::lock_guard<std::mutex> l(thPdfMx); thPdfRuxsat.insert(thPdfKichik(y)); }
 static bool thPdfBor(const std::wstring& y) { std::lock_guard<std::mutex> l(thPdfMx); return thPdfRuxsat.find(thPdfKichik(y)) != thPdfRuxsat.end(); }
 
 static std::wstring thPdfQpdf()
