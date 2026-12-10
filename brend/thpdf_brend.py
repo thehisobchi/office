@@ -3,6 +3,8 @@
 # Amallar dasturning o'zida bajariladi (thpdf_kod.py): sahifa faqat so'rov yuboradi, fayllar Windows oynasida tanlanadi.
 # Ishlatish (brend.py ichidan): import thpdf_brend; js, css, natija = thpdf_brend.qoy(COOL)
 
+LOGO = 'data:image/png;base64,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'
+
 IKON = ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round">'
         '<path d="M6 2.75h8.5L19 7.25V20a1.25 1.25 0 0 1-1.25 1.25H6A1.25 1.25 0 0 1 4.75 20V4A1.25 1.25 0 0 1 6 2.75Z"/><path d="M14.5 2.75V7.25H19"/>'
         '<text x="12" y="16.6" text-anchor="middle" font-family="Jost, sans-serif" font-size="5.6" font-weight="700" fill="currentColor" stroke="none">PDF</text></svg>')
@@ -13,6 +15,8 @@ JS = r'''
 	function ru() { return window.thTil && window.thTil() === 'ru'; }
 	function T(uz, r) { return ru() ? r : uz; }
 	var IKON = @@IKON@@;
+	var LOGO = @@LOGO@@;
+	function logo(k) { var i = document.createElement('img'); i.src = LOGO; i.alt = ''; i.className = k; i.draggable = false; return i; }
 	function chaqir(so) {
 		if (typeof window.postMobileCall !== 'function') return Promise.reject(new Error('native'));
 		return window.postMobileCall('THPDF ' + JSON.stringify(so)).then(function (j) { return typeof j === 'string' ? (j ? JSON.parse(j) : {}) : (j || {}); });
@@ -68,7 +72,7 @@ JS = r'''
 		oyna.textContent = '';
 		var q = el('div', 'th-pdf-q'); var bosh = el('div', 'th-pdf-b');
 		if (orqaga) { var o = el('button', 'th-pdf-orqa', '←'); o.type = 'button'; o.title = T('Orqaga', 'Назад'); o.addEventListener('click', orqaga); bosh.appendChild(o); }
-		var ik = el('span', 'th-pdf-ik'); ik.innerHTML = IKON; bosh.appendChild(ik);
+		var ik = el('span', 'th-pdf-ik'); ik.appendChild(logo('th-pdf-logo')); bosh.appendChild(ik);
 		bosh.appendChild(el('b', '', sarlavha));
 		var x = el('button', 'th-pdf-x', '×'); x.type = 'button'; x.title = T('Yopiş', 'Закрыть'); x.addEventListener('click', yop); bosh.appendChild(x);
 		q.appendChild(bosh); oyna.appendChild(q); return q;
@@ -244,7 +248,7 @@ JS = r'''
 	function bandQosh() {
 		var yon = document.querySelector('.backstage-sidebar'); if (!yon || yon.querySelector('#backstage-thpdf')) return;
 		var d = el('div', 'backstage-sidebar-item'); d.id = 'backstage-thpdf'; d.setAttribute('role', 'button'); d.tabIndex = 0;
-		var ik = el('span', 'backstage-sidebar-icon'); ik.setAttribute('aria-hidden', 'true'); ik.innerHTML = IKON; d.appendChild(ik);
+		var ik = el('span', 'backstage-sidebar-icon'); ik.setAttribute('aria-hidden', 'true'); ik.appendChild(logo('th-pdf-yonlogo')); d.appendChild(ik);
 		d.appendChild(el('span', '', 'THPDF'));
 		d.addEventListener('click', bosh);
 		d.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); bosh(); } });
@@ -270,7 +274,7 @@ CSS = '''
 .th-pdf-q { width: 920px; max-width: calc(100vw - 32px); max-height: calc(100vh - 40px); overflow-x: hidden; overflow-y: auto; box-sizing: border-box; padding: 22px 26px 24px; border-radius: 16px; background: var(--color-main-background, #fff); color: var(--color-main-text); box-shadow: 0 10px 34px rgba(0,0,0,.22); font: 400 14.5px/1.45 var(--cool-font); display: flex; flex-direction: column; gap: 16px; }
 .th-pdf-b { display: flex; align-items: center; gap: 10px; }
 .th-pdf-b > b { flex: 1; font-weight: 600; font-size: 19px; }
-.th-pdf-ik { width: 26px; height: 26px; color: #A64838; display: inline-flex; }
+.th-pdf-ik { width: 30px; height: 30px; display: inline-flex; }
 .th-pdf-ik svg { width: 26px; height: 26px; }
 .th-pdf-x, .th-pdf-orqa { width: 32px; height: 32px; margin: 0; padding: 0; border: 0 !important; border-radius: 8px; background: transparent !important; color: var(--color-main-text) !important; font: 400 20px/1 var(--cool-font); cursor: pointer; box-shadow: none !important; }
 .th-pdf-x:hover, .th-pdf-orqa:hover { background: rgba(0,0,0,.07) !important; }
@@ -305,7 +309,10 @@ CSS = '''
 .th-pdf-tg button.asosiy { background: #A64838 !important; color: #fff !important; border: 0 !important; }
 .th-pdf-tg button.asosiy:disabled { opacity: .45; cursor: default; }
 .th-pdf-tg button.yop { background: transparent !important; border: 1px solid rgba(0,0,0,.18) !important; color: var(--color-main-text) !important; }
-#backstage-thpdf .backstage-sidebar-icon svg { width: 20px; height: 20px; }
+#backstage-thpdf .backstage-sidebar-icon { display: inline-flex !important; align-items: center; justify-content: center; width: auto !important; height: auto !important; background: none !important; }
+#backstage-thpdf .backstage-sidebar-icon::before, #backstage-thpdf .backstage-sidebar-icon::after { display: none !important; }
+#backstage-thpdf img.th-pdf-yonlogo { width: 36px !important; height: 36px !important; display: block !important; filter: none !important; opacity: 1 !important; border-radius: 9px; }
+.th-pdf-logo { width: 30px; height: 30px; display: block; }
 @media (max-width: 760px) { .th-pdf-g { grid-template-columns: repeat(2, minmax(0, 1fr)); } .th-pdf-s > label { grid-template-columns: 1fr; gap: 4px; } }
 '''
 
@@ -345,5 +352,5 @@ def qpdf_qoy(COOL):
 
 def qoy(COOL):
     import json
-    js = JS.replace('@@IKON@@', json.dumps(IKON))
+    js = JS.replace('@@IKON@@', json.dumps(IKON)).replace('@@LOGO@@', json.dumps(LOGO))
     return js, CSS, {'oyna': 1, 'qpdf ' + qpdf_qoy(COOL): 1}
