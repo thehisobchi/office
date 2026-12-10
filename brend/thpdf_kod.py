@@ -698,5 +698,15 @@ d = '    const std::wstring a(arg);\n    if (a.rfind(L"--new=", 0) != 0)\n      
 if t.count(d) != 1: xato('thResolveArg %d marta (yorliq.py oldin ishlashi kerak)' % t.count(d))
 t = t.replace(d, '    const std::wstring a(arg);\n    if (a == L"--thpdf")\n    {\n        thPdfBoshla = true;\n        return std::wstring();\n    }\n    if (a.rfind(L"--new=", 0) != 0)\n        return a;', 1)
 
+# 6) Office ochiq turganda THPDF yorlig'i bosilsa: ikkinchi nusxa birinchisiga «thpdf:boshla» belgisini yuboradi
+e = '    COPYDATASTRUCT data = { COPYDATA_OPENDOCUMENTS, static_cast<DWORD>(uris.size()), uris.data() };'
+f = 'static void openForwardedDocuments(const StringVector& uris)\n{\n'
+if t.count(e) == 1 and t.count(f) == 1:
+    t = t.replace(e, '    if (uris.empty() && thPdfBoshla)\n        uris = "thpdf:boshla ";\n' + e, 1)
+    t = t.replace(f, f + '    if (uris.size() == 1 && uris[0] == "thpdf:boshla")\n    {\n        thPdfBoshla = true;\n        PostMessageW(hiddenOwnerWindow, CODA_WM_OPENSTARTERWINDOW, 0, 0);\n        return;\n    }\n', 1)
+    print('thpdf: ochiq dasturga THPDF yorlig\'i ham ishlaydi')
+else:
+    print('OGOHLANTIRISH (thpdf): ikkinchi nusxa joyi topilmadi (%d, %d) — bu imkoniyat qo\'yilmadi' % (t.count(e), t.count(f)))
+
 open(p, 'w', encoding='utf-8', newline='').write(t)
 print('thpdf: THPDF chaqiruvlari, qpdf va rasmlardan PDF qo\'shildi; --thpdf parametri')

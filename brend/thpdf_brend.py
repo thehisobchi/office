@@ -261,6 +261,7 @@ JS = r'''
 		chaqir({ amal: 'boshlash' }).then(function (j) { if (j && j.ochilsin) setTimeout(bosh, 300); }, function () {});
 	}
 	window.addEventListener('load', function () { kuzat(); boshlash(0); });
+	window.addEventListener('focus', function () { if (!oyna && window.ThisIsTheWindowsApp && typeof window.postMobileCall === 'function') chaqir({ amal: 'boshlash' }).then(function (j) { if (j && j.ochilsin) bosh(); }, function () {}); });
 })();
 '''
 
