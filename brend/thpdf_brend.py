@@ -267,18 +267,18 @@ JS = r'''
 
 CSS = '''
 .th-pdf-t { position: fixed; inset: 0; z-index: 100002; background: rgba(0,0,0,.28); display: flex; align-items: center; justify-content: center; }
-.th-pdf-q { width: 620px; max-width: calc(100vw - 32px); max-height: calc(100vh - 48px); overflow: auto; box-sizing: border-box; padding: 18px 20px 20px; border-radius: 14px; background: var(--color-main-background, #fff); color: var(--color-main-text); box-shadow: 0 10px 34px rgba(0,0,0,.22); font: 400 13.5px/1.45 var(--cool-font); display: flex; flex-direction: column; gap: 12px; }
+.th-pdf-q { width: 920px; max-width: calc(100vw - 32px); max-height: calc(100vh - 40px); overflow-x: hidden; overflow-y: auto; box-sizing: border-box; padding: 22px 26px 24px; border-radius: 16px; background: var(--color-main-background, #fff); color: var(--color-main-text); box-shadow: 0 10px 34px rgba(0,0,0,.22); font: 400 14.5px/1.45 var(--cool-font); display: flex; flex-direction: column; gap: 16px; }
 .th-pdf-b { display: flex; align-items: center; gap: 10px; }
-.th-pdf-b > b { flex: 1; font-weight: 600; font-size: 16px; }
+.th-pdf-b > b { flex: 1; font-weight: 600; font-size: 19px; }
 .th-pdf-ik { width: 26px; height: 26px; color: #A64838; display: inline-flex; }
 .th-pdf-ik svg { width: 26px; height: 26px; }
 .th-pdf-x, .th-pdf-orqa { width: 32px; height: 32px; margin: 0; padding: 0; border: 0 !important; border-radius: 8px; background: transparent !important; color: var(--color-main-text) !important; font: 400 20px/1 var(--cool-font); cursor: pointer; box-shadow: none !important; }
 .th-pdf-x:hover, .th-pdf-orqa:hover { background: rgba(0,0,0,.07) !important; }
-.th-pdf-g { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
-.th-pdf-k { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; height: auto; margin: 0; padding: 12px 13px; text-align: left; border-radius: 11px; border: 1px solid rgba(0,0,0,.12) !important; background: var(--color-background-lighter, #fff) !important; color: var(--color-main-text) !important; cursor: pointer; box-shadow: none !important; font: inherit; }
+.th-pdf-g { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.th-pdf-k { display: flex !important; flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: 6px; width: 100% !important; min-width: 0 !important; max-width: none !important; height: auto !important; min-height: 92px; box-sizing: border-box; white-space: normal !important; overflow: hidden; margin: 0; padding: 16px 18px; text-align: left; border-radius: 11px; border: 1px solid rgba(0,0,0,.12) !important; background: var(--color-background-lighter, #fff) !important; color: var(--color-main-text) !important; cursor: pointer; box-shadow: none !important; font: inherit; }
 .th-pdf-k:hover, .th-pdf-k:focus-visible { border-color: #A64838 !important; outline: none; }
-.th-pdf-k b { font-weight: 600; font-size: 13.5px; }
-.th-pdf-k span { font-size: 12px; opacity: .7; line-height: 1.35; }
+.th-pdf-k b { display: block; font-weight: 600; font-size: 15.5px; white-space: normal; }
+.th-pdf-k span { display: block; font-size: 13px; opacity: .72; line-height: 1.4; white-space: normal; }
 .th-pdf-r { display: flex; flex-direction: column; gap: 6px; }
 .th-pdf-f { display: flex; align-items: center; gap: 8px; padding: 8px 10px; border-radius: 9px; background: rgba(0,0,0,.04); }
 .th-pdf-f .nm { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 500; }
@@ -294,7 +294,7 @@ CSS = '''
 .th-pdf-s input:focus { outline: 2px solid rgba(166,72,56,.45); border-color: transparent; }
 .th-pdf-v { display: flex; flex-wrap: wrap; gap: 6px 16px; }
 .th-pdf-v label { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; }
-.th-pdf-e { margin: 0; font-size: 12.5px; opacity: .72; }
+.th-pdf-e { margin: 0; font-size: 13.5px; opacity: .72; }
 .th-pdf-xb { margin: 0; min-height: 0; font-size: 13px; }
 .th-pdf-xb:empty { display: none; }
 .th-pdf-xb.xato { color: #B3261E; }
@@ -306,7 +306,7 @@ CSS = '''
 .th-pdf-tg button.asosiy:disabled { opacity: .45; cursor: default; }
 .th-pdf-tg button.yop { background: transparent !important; border: 1px solid rgba(0,0,0,.18) !important; color: var(--color-main-text) !important; }
 #backstage-thpdf .backstage-sidebar-icon svg { width: 20px; height: 20px; }
-@media (max-width: 640px) { .th-pdf-g { grid-template-columns: repeat(2, 1fr); } .th-pdf-s > label { grid-template-columns: 1fr; gap: 4px; } }
+@media (max-width: 760px) { .th-pdf-g { grid-template-columns: repeat(2, minmax(0, 1fr)); } .th-pdf-s > label { grid-template-columns: 1fr; gap: 4px; } }
 '''
 
 QPDF_VER = 'v12.4.3'
