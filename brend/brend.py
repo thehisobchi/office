@@ -297,6 +297,13 @@ BJS += _fjs
 p = os.path.join(COOL, 'branding.css'); t = rd(p)
 if 'th-forms-q' not in t: wr(p, t + _fcss)
 for _k, _v in _fn.items(): plus('THForms ' + _k, _v)
+# ---------- 5a3. THPDF: PDF bilan ishlash oynasi («Fayl» yon panelida; «--thpdf» bilan o'zi ochiladi) ----------
+import thpdf_brend
+_pjs, _pcss, _pn = thpdf_brend.qoy(COOL)
+BJS += _pjs
+p = os.path.join(COOL, 'branding.css'); t = rd(p)
+if 'th-pdf-q' not in t: wr(p, t + _pcss)
+for _k, _v in _pn.items(): plus('THPDF ' + _k, _v)
 wr(os.path.join(COOL, 'branding.js'), BJS); plus('branding.js'); plus('versiya ' + TH_VER)
 
 # ---------- 5b. O'zbek imlo lug'ati (lotin, yangi alifbo, kirill) va o'zbek tili standart til ----------

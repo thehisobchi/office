@@ -1,8 +1,12 @@
 # THE HISOBCHI Office — alohida yorliqlar uchun: dastur "--new=writer|calc|impress" parametri bilan
 # ishga tushsa, bosh sahifa o'rniga darhol shu turdagi yangi bo'sh hujjat ochiladi.
 # Ishlatish:  python yorliq.py <CODA.cpp yo'li>
-import re, sys
+import re, sys, os, subprocess
 p = sys.argv[1]
+
+# THPDF (thpdf_kod.py) shu skriptdan keyin, CODA.cpp ga qo'shiladi (yig'ish oqimi o'zgarmaydi)
+def thpdf_qosh():
+    subprocess.check_call([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'thpdf_kod.py'), p])
 t = open(p, encoding='utf-8').read()
 
 # ---------- Yangilanish: dastur ichidagi "Yangilash" tugmasi yangi o'rnatuvchini yuklab, ishga tushiradi ----------
@@ -215,7 +219,7 @@ def vazifa_qosh():
 VAZIFA_OK = vazifa_qosh()
 if 'thResolveArg' in t:
     open(p, 'w', encoding='utf-8', newline='').write(t)
-    print('yorliq: allaqachon qo\'shilgan'); sys.exit(0)
+    print('yorliq: allaqachon qo\'shilgan'); thpdf_qosh(); sys.exit(0)
 
 YORDAMCHI = r'''// THE HISOBCHI: "--new=writer|calc|impress" -> yangi bo'sh hujjat nusxasining yo'li; boshqa parametr -> o'zi.
 static std::wstring thResolveArg(const wchar_t* arg)
@@ -254,3 +258,4 @@ bir(r'auto path = Poco::Path\(Util::wide_string_to_string\(__wargv\[i\]\)\);(\s*
     'birinchi nusxa')
 open(p, 'w', encoding='utf-8', newline='').write(t)
 print('yorliq: --new parametri qo\'shildi')
+thpdf_qosh()

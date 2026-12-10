@@ -42,16 +42,19 @@ Source: "{#Manba}\*"; DestDir: "{app}"; Flags: recursesubdirs createallsubdirs i
 Source: "THDocs.ico"; DestDir: "{app}\belgi"; Flags: ignoreversion
 Source: "THSheets.ico"; DestDir: "{app}\belgi"; Flags: ignoreversion
 Source: "THSlides.ico"; DestDir: "{app}\belgi"; Flags: ignoreversion
+Source: "THPDF.ico"; DestDir: "{app}\belgi"; Flags: ignoreversion
 
 [Icons]
 Name: "{autoprograms}\{#Nom}"; Filename: "{app}\{#Exe}"; AppUserModelID: "THE HISOBCHI.{#Nom}"
 Name: "{autoprograms}\THDocs"; Filename: "{app}\{#Exe}"; Parameters: "--new=writer"; IconFilename: "{app}\belgi\THDocs.ico"; AppUserModelID: "THE HISOBCHI.{#Nom}.Docs"
 Name: "{autoprograms}\THSheets"; Filename: "{app}\{#Exe}"; Parameters: "--new=calc"; IconFilename: "{app}\belgi\THSheets.ico"; AppUserModelID: "THE HISOBCHI.{#Nom}.Sheets"
 Name: "{autoprograms}\THSlides"; Filename: "{app}\{#Exe}"; Parameters: "--new=impress"; IconFilename: "{app}\belgi\THSlides.ico"; AppUserModelID: "THE HISOBCHI.{#Nom}.Slides"
+Name: "{autoprograms}\THPDF"; Filename: "{app}\{#Exe}"; Parameters: "--thpdf"; IconFilename: "{app}\belgi\THPDF.ico"; AppUserModelID: "THE HISOBCHI.{#Nom}"
 Name: "{autodesktop}\{#Nom}"; Filename: "{app}\{#Exe}"; AppUserModelID: "THE HISOBCHI.{#Nom}"
 Name: "{autodesktop}\THDocs"; Filename: "{app}\{#Exe}"; Parameters: "--new=writer"; IconFilename: "{app}\belgi\THDocs.ico"; AppUserModelID: "THE HISOBCHI.{#Nom}.Docs"
 Name: "{autodesktop}\THSheets"; Filename: "{app}\{#Exe}"; Parameters: "--new=calc"; IconFilename: "{app}\belgi\THSheets.ico"; AppUserModelID: "THE HISOBCHI.{#Nom}.Sheets"
 Name: "{autodesktop}\THSlides"; Filename: "{app}\{#Exe}"; Parameters: "--new=impress"; IconFilename: "{app}\belgi\THSlides.ico"; AppUserModelID: "THE HISOBCHI.{#Nom}.Slides"
+Name: "{autodesktop}\THPDF"; Filename: "{app}\{#Exe}"; Parameters: "--thpdf"; IconFilename: "{app}\belgi\THPDF.ico"; AppUserModelID: "THE HISOBCHI.{#Nom}"
 
 [Registry]
 ; Fayl turlari: hujjat — THDocs, jadval — THSheets, taqdimot — THSlides (har biri o'z belgisi bilan)
@@ -64,6 +67,9 @@ Root: HKCU; Subkey: "Software\Classes\THOffice.Sheets\shell\open\command"; Value
 Root: HKCU; Subkey: "Software\Classes\THOffice.Slides"; ValueType: string; ValueData: "THSlides taqdimoti"; Flags: uninsdeletekey
 Root: HKCU; Subkey: "Software\Classes\THOffice.Slides\DefaultIcon"; ValueType: string; ValueData: "{app}\belgi\THSlides.ico"
 Root: HKCU; Subkey: "Software\Classes\THOffice.Slides\shell\open\command"; ValueType: string; ValueData: """{app}\{#Exe}"" ""%1"""
+Root: HKCU; Subkey: "Software\Classes\THOffice.PDF"; ValueType: string; ValueData: "PDF hujjat"; Flags: uninsdeletekey
+Root: HKCU; Subkey: "Software\Classes\THOffice.PDF\DefaultIcon"; ValueType: string; ValueData: "{app}\belgi\THPDF.ico"
+Root: HKCU; Subkey: "Software\Classes\THOffice.PDF\shell\open\command"; ValueType: string; ValueData: """{app}\{#Exe}"" ""%1"""
 #define Tur(str Ext, str Prog) 'Root: HKCU; Subkey: "Software\Classes\' + Ext + '\OpenWithProgids"; ValueType: string; ValueName: "' + Prog + '"; ValueData: ""; Flags: uninsdeletevalue'
 {#Tur(".docx","THOffice.Docs")}
 {#Tur(".doc","THOffice.Docs")}
@@ -76,6 +82,7 @@ Root: HKCU; Subkey: "Software\Classes\THOffice.Slides\shell\open\command"; Value
 {#Tur(".pptx","THOffice.Slides")}
 {#Tur(".ppt","THOffice.Slides")}
 {#Tur(".odp","THOffice.Slides")}
+{#Tur(".pdf","THOffice.PDF")}
 
 [Run]
 Filename: "{app}\{#Exe}"; Description: "{#Nom}"; Flags: nowait postinstall skipifsilent
