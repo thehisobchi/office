@@ -69,10 +69,10 @@ jobs:
           curl -sSfL -o spp.zip https://github.com/StrawberryPerl/Perl-Dist-Strawberry/releases/download/SP_54001_64bit_UCRT/strawberry-perl-5.40.0.1-64bit-portable.zip
           sha256sum make.exe pkgconf-2.4.3.exe jom.zip spp.zip
           cp make.exe ~/bin/make.exe; cp pkgconf-2.4.3.exe ~/bin/
-          unzip -q jom.zip -d jomu && cp jomu/jom.exe ~/bin/
-          unzip -q spp.zip -d /c/tools/spp
+          7z x -y -bd -ojomu jom.zip >/dev/null && cp jomu/jom.exe ~/bin/
+          7z x -y -bd -o/c/tools/spp spp.zip >/dev/null
           curl -sSfL -o nasm.zip https://www.nasm.us/pub/nasm/releasebuilds/2.16.03/win64/nasm-2.16.03-win64.zip
-          unzip -q nasm.zip -d /c/tools && ls /c/tools/nasm-2.16.03/nasm.exe && /c/tools/nasm-2.16.03/nasm.exe -v
+          7z x -y -bd -o/c/tools nasm.zip >/dev/null && ls /c/tools/nasm-2.16.03/nasm.exe && /c/tools/nasm-2.16.03/nasm.exe -v
           export PATH="/c/tools/spp/c/bin:/c/tools/spp/perl/bin:$PATH"
           cpanm -q Font::TTF
           ls ~/bin
