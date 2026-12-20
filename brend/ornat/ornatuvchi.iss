@@ -32,8 +32,11 @@ ArchitecturesAllowed=x64compatible
 ArchitecturesInstallIn64BitMode=x64compatible
 ChangesAssociations=yes
 CloseApplications=yes
+ShowLanguageDialog=yes
 
 [Languages]
+Name: "uz"; MessagesFile: "Uzbek-lotin.isl"
+Name: "kr"; MessagesFile: "Uzbek-kirill.isl"
 Name: "ru"; MessagesFile: "compiler:Languages\Russian.isl"
 Name: "en"; MessagesFile: "compiler:Default.isl"
 

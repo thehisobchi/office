@@ -42,7 +42,7 @@ MAYDONLAR = [
 
 RU = 'window.thTil&&window.thTil()==="ru"'
 GURUH = ('{type:"overflowgroup",id:"th-forms",name:"THForms",accessibility:{focusBack:!0,combination:"TF",de:null},children:['
-         '{id:"th-forms-toldir",type:"bigtoolitem",text:(' + RU + '?"Заполнить документ":"Hujjatni töldiriş"),command:".uno:THFormsToldir",accessibility:{focusBack:!0,combination:"TF",de:null}}]},'
+         '{id:"th-forms-toldir",type:"bigtoolitem",text:(window.thTT?window.thTT("Hujjatni töldiriş","Заполнить документ"):(' + RU + '?"Заполнить документ":"Hujjatni töldiriş")),command:".uno:THFormsToldir",accessibility:{focusBack:!0,combination:"TF",de:null}}]},'
          '{type:"separator",id:"th-forms-break",orientation:"vertical"},')
 
 def _ikon(rang, urg):

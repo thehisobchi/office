@@ -124,10 +124,12 @@ if 'thTil' not in t:
     js = lambda d: json.dumps(d, ensure_ascii=False, separators=(',', ':')).replace('\u2028', '\\u2028').replace('\u2029', '\\u2029')
     a = 'var onlylang=window.LANG,'
     if t.count(a) != 1: raise SystemExit('XATO: til tanlash joyi topilmadi')
-    t = t.replace(a, 'window.thTil=function(){try{var v=localStorage.getItem("thTil");if(v==="ru"||v==="uz")return v}catch(e){}return"uz"};var onlylang=window.thTil(),')
+    t = t.replace(a, 'window.thTil=function(){try{var v=localStorage.getItem("thTil");if(v==="ru"||v==="uz"||v==="kr"||v==="en")return v}catch(e){}return"uz"};var onlylang=(window.thTil()==="kr"?"uz":window.thTil()),')   # kr — o'zbekcha kirill, en — inglizça (asl tili; 2026-12-21)
     m = re.findall(r'onlylang==\s*"ar"\?\(', t)
     if len(m) != 1: raise SystemExit('XATO: lug\'atlar zanjiri topilmadi')
-    t = t.replace(m[0], 'onlylang=="uz"?(window.LOCALIZATIONS=' + js(L['ui']) + ',window.LOCALIZATIONS_HELP=' + js(L['help']) + '):' + m[0])
+    KR = json.load(open(os.path.join(HERE, 'til', 'kr.json'), encoding='utf-8'))
+    t = t.replace('var onlylang=(window.thTil()', open(os.path.join(HERE, 'til', 'tt.js'), encoding='utf-8').read() + 'var onlylang=(window.thTil()', 1)   # thTT(uz, ru): 4 tilda yozuv (THPDF, THForms, THLotin)
+    t = t.replace(m[0], 'onlylang=="uz"?(window.thTil()==="kr"?(window.LOCALIZATIONS=' + js(KR['ui']) + ',window.LOCALIZATIONS_HELP=' + js(KR['help']) + '):(window.LOCALIZATIONS=' + js(L['ui']) + ',window.LOCALIZATIONS_HELP=' + js(L['help']) + ')):' + m[0])
     wr(p, t); plus("o'zbekcha lug'at", len(L['ui']) - 1)
 
 # ---------- 4. Matnlar: nom va havolalar ----------
@@ -182,11 +184,12 @@ var brandWebsiteURL = 'https://thehisobchi.uz/';
 		if (!a) { setTimeout(logo, 250); return; }
 		a.setAttribute('data-cooltip', brandProductName);
 	}
+	function thT(uz, kr, ru, en) { var t = window.thTil ? window.thTil() : 'uz'; return t === 'ru' ? ru : t === 'en' ? en : t === 'kr' ? kr : uz; }   // 4 til (2026-12-21)
 	function haqida() {
 		var lk = document.getElementById('lokit-version');
 		if (!lk || document.getElementById('lokit-extra')) { setTimeout(haqida, 500); return; }
 		var div = document.createElement('div'); div.id = 'lokit-extra'; div.style.marginInlineEnd = 'auto';
-		div.textContent = (window.thTil && window.thTil() === 'ru') ? 'На основе открытых технологий Collabora Online и LibreOffice' : 'O\u00e7iq kodli Collabora Online va LibreOffice texnologiyasi asosida';
+		div.textContent = thT('O\u00e7iq kodli Collabora Online va LibreOffice texnologiyasi asosida', 'Очиқ кодли Collabora Online ва LibreOffice технологияси асосида', 'На основе открытых технологий Collabora Online и LibreOffice', 'Based on open-source Collabora Online and LibreOffice technology');
 		lk.parentNode.parentNode.insertBefore(div, lk.parentNode);
 		setTimeout(haqida, 500);
 	}
@@ -196,8 +199,8 @@ var brandWebsiteURL = 'https://thehisobchi.uz/';
 		if (sb && !sb.querySelector('.th-til')) {
 			var joriy = window.thTil ? window.thTil() : 'uz';
 			var d = document.createElement('div'); d.className = 'th-til'; d.setAttribute('role', 'group');
-			d.setAttribute('aria-label', joriy === 'ru' ? 'Язык' : 'Til');
-			[['uz', 'Özbekça'], ['ru', 'Русский']].forEach(function (x) {
+			d.setAttribute('aria-label', thT('Til', 'Тил', 'Язык', 'Language'));
+			[['uz', 'Lotin'], ['kr', 'Кирилл'], ['ru', 'Русский'], ['en', 'English']].forEach(function (x) {
 				var b = document.createElement('button'); b.type = 'button'; b.textContent = x[1]; b.lang = x[0];
 				if (x[0] === joriy) { b.className = 'faol'; b.setAttribute('aria-pressed', 'true'); }
 				b.addEventListener('click', function (e) {
@@ -209,7 +212,7 @@ var brandWebsiteURL = 'https://thehisobchi.uz/';
 					d.querySelectorAll('button').forEach(function (q) { q.classList.toggle('faol', q === b); });
 					var iz = sb.querySelector('.th-til-izoh');
 					if (!iz) { iz = document.createElement('div'); iz.className = 'th-til-izoh'; d.parentNode.insertBefore(iz, d.nextSibling); }
-					iz.textContent = x[0] === 'ru' ? 'Язык изменится при следующем открытии программы.' : 'Til dastur keyingi safar oçilganda özgaradi.';
+					iz.textContent = x[0] === 'ru' ? 'Язык изменится при следующем открытии программы.' : x[0] === 'en' ? 'The language will change the next time the program opens.' : x[0] === 'kr' ? 'Тил дастур кейинги сафар очилганда ўзгаради.' : 'Til dastur keyingi safar oçilganda özgaradi.';
 				});
 				d.appendChild(b);
 			});
@@ -227,16 +230,15 @@ var brandWebsiteURL = 'https://thehisobchi.uz/';
 	}
 	function thYangiOyna(v) {
 		if (document.querySelector('.th-yangi')) return;
-		var ru = window.thTil && window.thTil() === 'ru';
 		var d = document.createElement('div'); d.className = 'th-yangi'; d.setAttribute('role', 'status');
-		var h = document.createElement('b'); h.textContent = (ru ? 'Вышла новая версия: ' : 'Yangi versiya çiqdi: ') + v;
-		var m = document.createElement('p'); m.textContent = ru ? 'Перед обновлением сохраните открытые документы.' : 'Yangilaşdan oldin oçiq hujjatlaringizni saqlang.';
+		var h = document.createElement('b'); h.textContent = thT('Yangi versiya çiqdi: ', 'Янги версия чиқди: ', 'Вышла новая версия: ', 'A new version is out: ') + v;
+		var m = document.createElement('p'); m.textContent = thT('Yangilaşdan oldin oçiq hujjatlaringizni saqlang.', 'Янгилашдан олдин очиқ ҳужжатларингизни сақланг.', 'Перед обновлением сохраните открытые документы.', 'Save your open documents before updating.');
 		var q = document.createElement('div'); q.className = 'th-yangi-t';
-		var b1 = document.createElement('button'); b1.type = 'button'; b1.className = 'asosiy'; b1.textContent = ru ? 'Обновить' : 'Yangilaş';
-		var b2 = document.createElement('button'); b2.type = 'button'; b2.textContent = ru ? 'Позже' : 'Keyinroq';
+		var b1 = document.createElement('button'); b1.type = 'button'; b1.className = 'asosiy'; b1.textContent = thT('Yangilaş', 'Янгилаш', 'Обновить', 'Update');
+		var b2 = document.createElement('button'); b2.type = 'button'; b2.textContent = thT('Keyinroq', 'Кейинроқ', 'Позже', 'Later');
 		b1.addEventListener('click', function () {
 			try { window.postMobileMessage('THYANGILA'); } catch (e) {}
-			m.textContent = ru ? 'Загружается… Через несколько минут установщик откроется сам, программа перезапустится.' : 'Yuklanmoqda… Bir neça daqiqadan söng örnatuvçi özi oçiladi, dastur qayta işga tuşadi.';
+			m.textContent = thT('Yuklanmoqda… Bir neça daqiqadan söng örnatuvçi özi oçiladi, dastur qayta işga tuşadi.', 'Юкланмоқда… Бир неча дақиқадан сўнг ўрнатувчи ўзи очилади, дастур қайта ишга тушади.', 'Загружается… Через несколько минут установщик откроется сам, программа перезапустится.', 'Downloading… In a few minutes the installer will open by itself and the program will restart.');
 			q.parentNode.removeChild(q);
 		});
 		b2.addEventListener('click', function () {
@@ -274,7 +276,7 @@ var brandWebsiteURL = 'https://thehisobchi.uz/';
 		var l = document.querySelector('#license-information a');
 		if (l && !l.getAttribute('data-th')) {
 			l.setAttribute('data-th', '1');
-			l.textContent = (window.thTil && window.thTil() === 'ru') ? 'Сведения о лицензии' : 'Litsenziya ma\u02bclumoti';
+			l.textContent = thT('Litsenziya ma\u02bclumoti', 'Лицензия маълумоти', 'Сведения о лицензии', 'Licence information');
 		}
 		setTimeout(haqida2, 400);
 	}

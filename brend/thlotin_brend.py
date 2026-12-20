@@ -11,8 +11,8 @@ def _tekisla(t): return re.sub(r'(?<!\\)((?:\\\\)*)\\\r?\n', r'\1', t)
 
 RU = 'window.thTil&&window.thTil()==="ru"'
 GURUH = ('{type:"overflowgroup",id:"th-lotin",name:"THLotin",accessibility:{focusBack:!0,combination:"TL",de:null},children:['
-         '{id:"th-lotin-lotin",type:"bigtoolitem",text:(' + RU + '?"В латиницу":"Lotinga"),command:".uno:THLotinLotin",accessibility:{focusBack:!0,combination:"TL",de:null}},'
-         '{id:"th-lotin-kirill",type:"bigtoolitem",text:(' + RU + '?"В кириллицу":"Kirillga"),command:".uno:THLotinKirill",accessibility:{focusBack:!0,combination:"TK",de:null}}]},'
+         '{id:"th-lotin-lotin",type:"bigtoolitem",text:(window.thTT?window.thTT("Lotinga","В латиницу"):(' + RU + '?"В латиницу":"Lotinga")),command:".uno:THLotinLotin",accessibility:{focusBack:!0,combination:"TL",de:null}},'
+         '{id:"th-lotin-kirill",type:"bigtoolitem",text:(window.thTT?window.thTT("Kirillga","В кириллицу"):(' + RU + '?"В кириллицу":"Kirillga")),command:".uno:THLotinKirill",accessibility:{focusBack:!0,combination:"TK",de:null}}]},'
          '{type:"separator",id:"th-lotin-break",orientation:"vertical"},')
 
 def _ikon(a, b, rang, urg):
@@ -32,7 +32,7 @@ JS = r'''
 		var b = document.createElement('b'); b.textContent = m; d.appendChild(b);
 		if (n > 0) {   // butun o'girishni bitta tugma bilan bekor qilish
 			var q = document.createElement('div'); q.className = 'th-yangi-t';
-			var u = document.createElement('button'); u.type = 'button'; u.textContent = ru() ? 'Отменить' : 'Bekor qiliş';
+			var u = document.createElement('button'); u.type = 'button'; u.textContent = (window.thTT ? window.thTT('Bekor qiliş', 'Отменить') : (ru() ? 'Отменить' : 'Bekor qiliş'));
 			u.addEventListener('click', function () {
 				var k = 0, m = window.app && app.map; (function bir() { if (k++ >= n || !m) return; (asl || m.sendUnoCommand).call(m, '.uno:Undo'); setTimeout(bir, 150); })();   // asboblar panelidagi «Bekor qilish» yo'li
 				if (d.parentNode) d.parentNode.removeChild(d);
@@ -118,7 +118,7 @@ JS = r'''
 		asl = map.sendUnoCommand;
 		map.sendUnoCommand = function (c) {
 			if (c === '.uno:THLotinLotin') { tanlov(); return; }
-			if (c === '.uno:THLotinKirill') { ishla('lk', ru() ? 'Текст переведён в кириллицу.' : 'Matn kirillga ögirildi.'); return; }
+			if (c === '.uno:THLotinKirill') { ishla('lk', (window.thTT ? window.thTT('Matn kirillga ögirildi.', 'Текст переведён в кириллицу.') : (ru() ? 'Текст переведён в кириллицу.' : 'Matn kirillga ögirildi.'))); return; }
 			return asl.apply(this, arguments);
 		};
 	}

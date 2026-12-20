@@ -13,7 +13,7 @@ JS = r'''
 /* THPDF — PDF bilan ishlash (THE HISOBCHI Office) */
 (function () {
 	function ru() { return window.thTil && window.thTil() === 'ru'; }
-	function T(uz, r) { return ru() ? r : uz; }
+	function T(uz, r) { return window.thTT ? window.thTT(uz, r) : (ru() ? r : uz); }
 	var IKON = @@IKON@@;
 	var LOGO = @@LOGO@@;
 	function logo(k) { var i = document.createElement('img'); i.src = LOGO; i.alt = ''; i.className = k; i.draggable = false; return i; }
