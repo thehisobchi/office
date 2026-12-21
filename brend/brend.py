@@ -92,7 +92,7 @@ USLUB = r'''
   --co-text-accent: #d9dab5; --co-primary-element: #a9aa62; --co-primary-element-light: #d9dab5; --co-settings-btn-primary: #a9aa62;
 }
 body, button, input, select, textarea, .ui-dialog, .jsdialog, .notebookbar, .backstage-view { font-family: var(--cool-font); }
-body:not([data-doctype]) .backstage-view { --doc-type: 105, 106, 48; --doc-type-fill: 105, 106, 48; }
+body:not([data-doctype]) .backstage-view { --doc-type: 91, 74, 138; --doc-type-fill: 91, 74, 138; }   /* boshlang‘ich oyna — THOffice rangi (2026-12-21) */
 .backstage-header-title { letter-spacing: 0.02em; }
 .backstage-sidebar .backstage-sidebar-tabs { flex: 1 0 auto; margin-bottom: 14px; }
 .backstage-sidebar .backstage-sidebar-link { flex: 0 0 auto; }
