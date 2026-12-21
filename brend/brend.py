@@ -202,7 +202,7 @@ var brandWebsiteURL = 'https://thehisobchi.uz/';
 			var joriy = window.thTil ? window.thTil() : 'uz';
 			var d = document.createElement('div'); d.className = 'th-til';
 			var sel = document.createElement('select'); sel.setAttribute('aria-label', thT('Til', '\u0422\u0438\u043b', '\u042f\u0437\u044b\u043a', 'Language'));
-			[['uz', '\u00d6zbek\u00e7a (lotin)'], ['kr', '\u040e\u0437\u0431\u0435\u043a\u0447\u0430 (\u043a\u0438\u0440\u0438\u043b\u043b)'], ['ru', '\u0420\u0443\u0441\u0441\u043a\u0438\u0439'], ['en', 'English']].forEach(function (x) {
+			[['uz', '\u00d6zbek\u00e7a'], ['kr', '\u040e\u0437\u0431\u0435\u043a\u0447\u0430'], ['ru', '\u0420\u0443\u0441\u0441\u043a\u0438\u0439'], ['en', 'English']].forEach(function (x) {
 				var o = document.createElement('option'); o.value = x[0]; o.textContent = x[1]; o.lang = x[0] === 'kr' ? 'uz-Cyrl' : x[0]; if (x[0] === joriy) o.selected = true; sel.appendChild(o);
 			});
 			sel.addEventListener('click', function (e) { e.stopPropagation(); });
