@@ -153,7 +153,7 @@ jobs:
           cp /c/tools/repo/brend/CODA.ico windows/coda/CODA/CODA.ico
           cp /c/tools/repo/brend/Assets/*.png windows/coda/Assets/
           sed -i 's/Collabora Productivity Ltd\./THE HISOBCHI/; s/Copyright the Collabora Office contributors/THE HISOBCHI. Based on Collabora Online and LibreOffice (MPL-2.0)/' windows/coda/CODA/CODA.rc
-          sed -i 's/Collabora Office ODF IFilter/THE HISOBCHI Office ODF IFilter/; s/the Collabora Online server/the server/; s/runs a version of Collabora Online that/runs a server version that/' windows/coda/CODA/CODA.cpp
+          sed -i 's/Collabora Office ODF IFilter/THOffice ODF IFilter/; s/the Collabora Online server/the server/; s/runs a version of Collabora Online that/runs a server version that/' windows/coda/CODA/CODA.cpp
           # Nosozlik hisoboti begona serverga yuborilmaydi (manzil bo'sh = yuborish o'chiq)
           sed -i 's|#define CODA_CRASHREPORT_URL L"https://support.collaboraoffice.com/crashreport/submit/"|#define CODA_CRASHREPORT_URL L""|; s/CollaboraOffice-CrashReporter/THEHISOBCHIOffice-CrashReporter/' windows/coda/CODA/CrashReport.cpp
           grep -n 'define CODA_CRASHREPORT_URL' windows/coda/CODA/CrashReport.cpp

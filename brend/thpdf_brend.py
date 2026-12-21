@@ -166,7 +166,7 @@ JS = r'''
 				band = false; var yangi = (j && j.fayllar) || [];
 				if (a.kop) fayllar = fayllar.concat(yangi); else if (yangi.length) fayllar = [yangi[0]];
 				chiz();
-			}, function () { band = false; korsat(T('Bu amal faqat THE HISOBCHI Office dasturida işlaydi.', 'Это действие работает только в программе THE HISOBCHI Office.'), true); });
+			}, function () { band = false; korsat(T('Bu amal faqat THOffice dasturida işlaydi.', 'Это действие работает только в программе THOffice.'), true); });
 		});
 		function bajar() {
 			if (bajarB.disabled) return;

@@ -30,4 +30,4 @@ jobs:
           sha256sum THE-HISOBCHI-Office.exe
       - name: Reliz yaratish
         run: |
-          gh release create "v$VERSIYA" THE-HISOBCHI-Office.exe -R "$OMBOR" --target main --latest --title "THE HISOBCHI Office $VERSIYA" --notes "THE HISOBCHI Office $VERSIYA: THDocs, THSheets, THSlides. Windows 10/11 (64-bit). Ornatish: THE-HISOBCHI-Office.exe faylini yuklab oling va ishga tushiring."
+          gh release create "v$VERSIYA" THE-HISOBCHI-Office.exe -R "$OMBOR" --target main --latest --title "THOffice $VERSIYA" --notes "THOffice $VERSIYA — THDocs, THSheets, THSlides, THPDF va THLotin. Windows 10/11 (64-bit). Örnatiş: THE-HISOBCHI-Office.exe faylini yuklab oling va işga tuşiring."

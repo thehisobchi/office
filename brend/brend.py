@@ -5,7 +5,7 @@ import os, re, sys, shutil, json
 
 COOL = sys.argv[1]
 HERE = os.path.dirname(os.path.abspath(__file__))
-NOM = 'THE HISOBCHI Office'
+NOM = 'THOffice'
 SAYT = 'https://thehisobchi.uz/'
 hisob = {}
 
@@ -173,7 +173,7 @@ if c: wr(p, t2); plus('tahrirlash rejimi', c)
 
 # ---------- 5. branding.js: nom, sayt, tanishtiruv oynasini o'chirish ----------
 BJS = '''/* THE HISOBCHI Office */
-var brandProductName = 'THE HISOBCHI Office';
+var brandProductName = 'THOffice';
 var brandProductURL = 'https://thehisobchi.uz/';
 var brandProductFAQURL = 'https://thehisobchi.uz/';
 var brandWebsiteURL = 'https://thehisobchi.uz/';

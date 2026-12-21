@@ -6,7 +6,8 @@
 #ifndef Versiya
   #define Versiya "1.0.0"
 #endif
-#define Nom "THE HISOBCHI Office"
+#define Nom "THOffice"
+#define Aumid "THE HISOBCHI.THE HISOBCHI Office"
 #define Exe "program\THE HISOBCHI Office.exe"
 
 [Setup]
@@ -48,16 +49,21 @@ Source: "THSlides.ico"; DestDir: "{app}\belgi"; Flags: ignoreversion
 Source: "THPDF.ico"; DestDir: "{app}\belgi"; Flags: ignoreversion
 
 [Icons]
-Name: "{autoprograms}\{#Nom}"; Filename: "{app}\{#Exe}"; AppUserModelID: "THE HISOBCHI.{#Nom}"
-Name: "{autoprograms}\THDocs"; Filename: "{app}\{#Exe}"; Parameters: "--new=writer"; IconFilename: "{app}\belgi\THDocs.ico"; AppUserModelID: "THE HISOBCHI.{#Nom}.Docs"
-Name: "{autoprograms}\THSheets"; Filename: "{app}\{#Exe}"; Parameters: "--new=calc"; IconFilename: "{app}\belgi\THSheets.ico"; AppUserModelID: "THE HISOBCHI.{#Nom}.Sheets"
-Name: "{autoprograms}\THSlides"; Filename: "{app}\{#Exe}"; Parameters: "--new=impress"; IconFilename: "{app}\belgi\THSlides.ico"; AppUserModelID: "THE HISOBCHI.{#Nom}.Slides"
-Name: "{autoprograms}\THPDF"; Filename: "{app}\{#Exe}"; Parameters: "--thpdf"; IconFilename: "{app}\belgi\THPDF.ico"; AppUserModelID: "THE HISOBCHI.{#Nom}"
-Name: "{autodesktop}\{#Nom}"; Filename: "{app}\{#Exe}"; AppUserModelID: "THE HISOBCHI.{#Nom}"
-Name: "{autodesktop}\THDocs"; Filename: "{app}\{#Exe}"; Parameters: "--new=writer"; IconFilename: "{app}\belgi\THDocs.ico"; AppUserModelID: "THE HISOBCHI.{#Nom}.Docs"
-Name: "{autodesktop}\THSheets"; Filename: "{app}\{#Exe}"; Parameters: "--new=calc"; IconFilename: "{app}\belgi\THSheets.ico"; AppUserModelID: "THE HISOBCHI.{#Nom}.Sheets"
-Name: "{autodesktop}\THSlides"; Filename: "{app}\{#Exe}"; Parameters: "--new=impress"; IconFilename: "{app}\belgi\THSlides.ico"; AppUserModelID: "THE HISOBCHI.{#Nom}.Slides"
-Name: "{autodesktop}\THPDF"; Filename: "{app}\{#Exe}"; Parameters: "--thpdf"; IconFilename: "{app}\belgi\THPDF.ico"; AppUserModelID: "THE HISOBCHI.{#Nom}"
+Name: "{autoprograms}\{#Nom}"; Filename: "{app}\{#Exe}"; AppUserModelID: "{#Aumid}"
+Name: "{autoprograms}\THDocs"; Filename: "{app}\{#Exe}"; Parameters: "--new=writer"; IconFilename: "{app}\belgi\THDocs.ico"; AppUserModelID: "{#Aumid}.Docs"
+Name: "{autoprograms}\THSheets"; Filename: "{app}\{#Exe}"; Parameters: "--new=calc"; IconFilename: "{app}\belgi\THSheets.ico"; AppUserModelID: "{#Aumid}.Sheets"
+Name: "{autoprograms}\THSlides"; Filename: "{app}\{#Exe}"; Parameters: "--new=impress"; IconFilename: "{app}\belgi\THSlides.ico"; AppUserModelID: "{#Aumid}.Slides"
+Name: "{autoprograms}\THPDF"; Filename: "{app}\{#Exe}"; Parameters: "--thpdf"; IconFilename: "{app}\belgi\THPDF.ico"; AppUserModelID: "{#Aumid}"
+Name: "{autodesktop}\{#Nom}"; Filename: "{app}\{#Exe}"; AppUserModelID: "{#Aumid}"
+Name: "{autodesktop}\THDocs"; Filename: "{app}\{#Exe}"; Parameters: "--new=writer"; IconFilename: "{app}\belgi\THDocs.ico"; AppUserModelID: "{#Aumid}.Docs"
+Name: "{autodesktop}\THSheets"; Filename: "{app}\{#Exe}"; Parameters: "--new=calc"; IconFilename: "{app}\belgi\THSheets.ico"; AppUserModelID: "{#Aumid}.Sheets"
+Name: "{autodesktop}\THSlides"; Filename: "{app}\{#Exe}"; Parameters: "--new=impress"; IconFilename: "{app}\belgi\THSlides.ico"; AppUserModelID: "{#Aumid}.Slides"
+Name: "{autodesktop}\THPDF"; Filename: "{app}\{#Exe}"; Parameters: "--thpdf"; IconFilename: "{app}\belgi\THPDF.ico"; AppUserModelID: "{#Aumid}"
+
+[InstallDelete]
+; 2026-12-21: dastur nomi «THE HISOBCHI Office» → «THOffice» — eski nomdagi yorliqlar takrorlanmasin
+Type: files; Name: "{autoprograms}\THE HISOBCHI Office.lnk"
+Type: files; Name: "{autodesktop}\THE HISOBCHI Office.lnk"
 
 [Registry]
 ; Fayl turlari: hujjat — THDocs, jadval — THSheets, taqdimot — THSlides (har biri o'z belgisi bilan)
