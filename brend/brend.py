@@ -96,11 +96,13 @@ body:not([data-doctype]) .backstage-view { --doc-type: 105, 106, 48; --doc-type-
 .backstage-header-title { letter-spacing: 0.02em; }
 .backstage-sidebar .backstage-sidebar-tabs { flex: 1 0 auto; margin-bottom: 14px; }
 .backstage-sidebar .backstage-sidebar-link { flex: 0 0 auto; }
-.backstage-sidebar .th-til { display: flex; flex: 0 0 auto; gap: 2px; margin: 0 10px 10px 10px; padding: 3px; border-radius: 9px; background: rgba(var(--color-primary-rgb), 0.13); }
+.backstage-sidebar .th-til { position: relative; flex: 0 0 auto; margin: 0 10px 10px 10px; }   /* til: bitta tugma, ochiladigan ro'yxat (2026-12-21) */
+.backstage-sidebar .th-til select { appearance: none; -webkit-appearance: none; width: 100%; height: 36px; margin: 0; padding: 0 30px 0 34px; border: 1px solid rgba(var(--color-primary-rgb), 0.35) !important; border-radius: 9px; background: rgba(var(--color-primary-rgb), 0.10) !important; color: var(--color-main-text) !important; font: 500 13px/1 var(--cool-font); cursor: pointer; box-shadow: none !important; }
+.backstage-sidebar .th-til select:hover { background: rgba(var(--color-primary-rgb), 0.18) !important; }
+.backstage-sidebar .th-til select:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 1px; }
+.backstage-sidebar .th-til svg { position: absolute; top: 10px; width: 16px; height: 16px; pointer-events: none; color: var(--color-main-text); opacity: .8; }
+.backstage-sidebar .th-til svg.g { left: 11px; } .backstage-sidebar .th-til svg.o { right: 10px; width: 14px; height: 14px; top: 11px; }
 .backstage-sidebar .th-til + .backstage-sidebar-link { margin-top: 0; }
-.backstage-sidebar .th-til button { flex: 1 1 0; min-width: 0; height: auto; margin: 0; border: 0 !important; box-shadow: none !important; background: transparent !important; color: var(--color-main-text) !important; font: 500 12.5px/1 var(--cool-font); padding: 8px 2px; border-radius: 7px; cursor: pointer; white-space: nowrap; }
-.backstage-sidebar .th-til button:hover { background: rgba(var(--color-primary-rgb), 0.16) !important; }
-.backstage-sidebar .th-til button.faol { background: var(--color-primary) !important; color: var(--color-primary-text) !important; cursor: default; }
 .th-yangi { position: fixed; inset-inline-end: 18px; bottom: 18px; z-index: 100000; width: 320px; max-width: calc(100vw - 36px); box-sizing: border-box; padding: 16px 18px; border-radius: 14px; background: var(--color-main-background, #fff); color: var(--color-main-text); border: 1px solid rgba(var(--color-primary-rgb), 0.35); box-shadow: 0 10px 34px rgba(0, 0, 0, 0.18); font: 400 13.5px/1.45 var(--cool-font); }
 .th-yangi b { display: block; font-weight: 600; font-size: 14.5px; }
 .th-yangi p { margin: 6px 0 0 0; }
@@ -198,24 +200,22 @@ var brandWebsiteURL = 'https://thehisobchi.uz/';
 		var sb = document.querySelector('.backstage-sidebar');
 		if (sb && !sb.querySelector('.th-til')) {
 			var joriy = window.thTil ? window.thTil() : 'uz';
-			var d = document.createElement('div'); d.className = 'th-til'; d.setAttribute('role', 'group');
-			d.setAttribute('aria-label', thT('Til', 'Тил', 'Язык', 'Language'));
-			[['uz', 'Lotin'], ['kr', 'Кирилл'], ['ru', 'Русский'], ['en', 'English']].forEach(function (x) {
-				var b = document.createElement('button'); b.type = 'button'; b.textContent = x[1]; b.lang = x[0];
-				if (x[0] === joriy) { b.className = 'faol'; b.setAttribute('aria-pressed', 'true'); }
-				b.addEventListener('click', function (e) {
-					e.stopPropagation();
-					if (x[0] === joriy) return;
-					try { localStorage.setItem('thTil', x[0]); } catch (er) {}
-					var bosh = !!document.querySelector('.is-starter-mode');
-					if (bosh) { location.reload(); return; }
-					d.querySelectorAll('button').forEach(function (q) { q.classList.toggle('faol', q === b); });
-					var iz = sb.querySelector('.th-til-izoh');
-					if (!iz) { iz = document.createElement('div'); iz.className = 'th-til-izoh'; d.parentNode.insertBefore(iz, d.nextSibling); }
-					iz.textContent = x[0] === 'ru' ? 'Язык изменится при следующем открытии программы.' : x[0] === 'en' ? 'The language will change the next time the program opens.' : x[0] === 'kr' ? 'Тил дастур кейинги сафар очилганда ўзгаради.' : 'Til dastur keyingi safar oçilganda özgaradi.';
-				});
-				d.appendChild(b);
+			var d = document.createElement('div'); d.className = 'th-til';
+			var sel = document.createElement('select'); sel.setAttribute('aria-label', thT('Til', '\u0422\u0438\u043b', '\u042f\u0437\u044b\u043a', 'Language'));
+			[['uz', '\u00d6zbek\u00e7a (lotin)'], ['kr', '\u040e\u0437\u0431\u0435\u043a\u0447\u0430 (\u043a\u0438\u0440\u0438\u043b\u043b)'], ['ru', '\u0420\u0443\u0441\u0441\u043a\u0438\u0439'], ['en', 'English']].forEach(function (x) {
+				var o = document.createElement('option'); o.value = x[0]; o.textContent = x[1]; o.lang = x[0] === 'kr' ? 'uz-Cyrl' : x[0]; if (x[0] === joriy) o.selected = true; sel.appendChild(o);
 			});
+			sel.addEventListener('click', function (e) { e.stopPropagation(); });
+			sel.addEventListener('change', function () {
+				var v = sel.value; if (v === joriy) return;
+				try { localStorage.setItem('thTil', v); } catch (er) {}
+				if (document.querySelector('.is-starter-mode')) { location.reload(); return; }
+				var iz = sb.querySelector('.th-til-izoh');
+				if (!iz) { iz = document.createElement('div'); iz.className = 'th-til-izoh'; iz.setAttribute('role', 'status'); d.parentNode.insertBefore(iz, d.nextSibling); }
+				iz.textContent = v === 'ru' ? '\u042f\u0437\u044b\u043a \u0438\u0437\u043c\u0435\u043d\u0438\u0442\u0441\u044f \u043f\u0440\u0438 \u0441\u043b\u0435\u0434\u0443\u044e\u0449\u0435\u043c \u043e\u0442\u043a\u0440\u044b\u0442\u0438\u0438 \u043f\u0440\u043e\u0433\u0440\u0430\u043c\u043c\u044b.' : v === 'en' ? 'The language will change the next time the program opens.' : v === 'kr' ? '\u0422\u0438\u043b \u0434\u0430\u0441\u0442\u0443\u0440 \u043a\u0435\u0439\u0438\u043d\u0433\u0438 \u0441\u0430\u0444\u0430\u0440 \u043e\u0447\u0438\u043b\u0433\u0430\u043d\u0434\u0430 \u045e\u0437\u0433\u0430\u0440\u0430\u0434\u0438.' : 'Til dastur keyingi safar o\u00e7ilganda \u00f6zgaradi.';
+			});
+			d.innerHTML = '<svg class="g" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.8 3.9 5.8 3.9 9s-1.3 6.2-3.9 9M12 3C9.4 5.8 8.1 8.8 8.1 12s1.3 6.2 3.9 9"/></svg><svg class="o" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
+			d.insertBefore(sel, d.firstChild);
 			var hv = sb.querySelector('.backstage-sidebar-link');
 			if (hv) sb.insertBefore(d, hv); else sb.appendChild(d);
 		}
