@@ -283,6 +283,13 @@ var brandWebsiteURL = 'https://thehisobchi.uz/';
 	window.addEventListener('load', function () { logo(); haqida(); haqida2(); til(); setTimeout(thYangi, 4000); });
 })();
 '''
+# ---------- 5-0. Tarjima to'ldirgich (2026-12-26): yadro tili dasturda tanlangan tilga ergashadi; asboblar paneli tugmalari va boshqa
+# inglizcha qolgan yozuvlar o'zbekcha (lotin, kirill) va ruscha; matnni tekislash tugmalari to'liq nom bilan. Bu blok ilgari faqat bitta
+# kompyuterda qo'lda qo'yilgan edi va 20.12 dagi yig'ishda tushib qoldi (Paste, Bold, Justified... inglizcha chiqdi) — endi manbada turadi.
+_told = open(os.path.join(HERE, 'til', 'toldirgich.js'), encoding='utf-8').read()
+_bj = "(function () {\n\t// begona tanishtiruv"
+if BJS.count(_bj) != 1 or 'URLSearchParams.prototype.get' not in _told or '"~Paste"' not in _told: raise SystemExit("XATO: tarjima to'ldirgich qo'yilmadi")
+BJS = BJS.replace(_bj, _told + _bj, 1); plus("tarjima to'ldirgich")
 TH_VER = ('1.0.' + os.environ['GITHUB_RUN_NUMBER']) if os.environ.get('GITHUB_RUN_NUMBER', '').isdigit() else '0.0.0'
 BJS = BJS.replace('@@THV@@', TH_VER)
 # ---------- 5a. THLotin: kirill <-> lotin tugmalari («Ko'rib chiqish» bo'limi) ----------
@@ -318,6 +325,23 @@ if os.path.isdir(_dd) and os.path.isdir(_rg):
     plus("o'zbek imlo lug'ati")
 else:
     print("OGOHLANTIRISH: share/dictionaries topilmadi, imlo lug'ati qo'shilmadi")
+
+# ---------- 5c. Yadro tili (2026-12-26): o'zbekcha va ruscha yadro tarjimalari (.mo), registr va «o'rnatilgan til» belgisi ----------
+# Bularsiz holat qatori («Page 1 of 1»), uslub nomlari («Body Text») va muloqot oynalari inglizcha chiqadi.
+_yd = os.path.join(HERE, 'yadro'); _res = os.path.join(_rel, 'program', 'resource'); _rr = os.path.join(_rel, 'share', 'registry')
+if os.path.isdir(os.path.join(_rel, 'program')) and os.path.isdir(_rr):
+    _LP = '<?xml version="1.0"?>\n<oor:data xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:oor="http://openoffice.org/2001/registry"><dependency file="main"/><oor:component-data oor:name="Setup" oor:package="org.openoffice"><node oor:name="Office"><node oor:name="InstalledLocales"><node oor:name="%s" oor:op="replace"><prop oor:name="Origin"><value>OpenOffice.org</value></prop></node></node></node></oor:component-data></oor:data>\n'
+    for _l in ('uz', 'ru'):
+        _mo = sorted(f for f in os.listdir(os.path.join(_yd, _l)) if f.endswith('.mo'))
+        if len(_mo) < 30: raise SystemExit("XATO: yadro tarjimalari to'liq emas: " + _l)
+        _d = os.path.join(_res, _l, 'LC_MESSAGES'); os.makedirs(_d, exist_ok=True)
+        for f in _mo: shutil.copy(os.path.join(_yd, _l, f), os.path.join(_d, f))
+        os.makedirs(os.path.join(_rr, 'res'), exist_ok=True)
+        shutil.copy(os.path.join(_yd, 'registry_%s.xcd' % _l), os.path.join(_rr, 'res', 'registry_%s.xcd' % _l))
+        wr(os.path.join(_rr, 'Langpack-%s.xcd' % _l), _LP % _l)
+        plus('yadro tili ' + _l, len(_mo))
+else:
+    raise SystemExit("XATO: program yoki share/registry topilmadi — yadro tili qo'shilmadi")
 
 # ---------- 6. Hisobot ----------
 qoldi = {}
