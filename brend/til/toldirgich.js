@@ -53,3 +53,24 @@
 	}
 	setInterval(qoy, 1200); setInterval(qoldiq, 2500);
 })();
+/* Yangi bo'sh hujjat nomi dastur tilida: «TextDocument (3).odt» emas, «Hujjat (3).odt» / «Документ (3).odt» */
+(function () {
+	var N = { uz: { writer: 'Hujjat', calc: 'Jadval', impress: 'Taqdimot', draw: 'Chizma' }, kr: { writer: 'Ҳужжат', calc: 'Жадвал', impress: 'Тақдимот', draw: 'Чизма' }, ru: { writer: 'Документ', calc: 'Таблица', impress: 'Презентация', draw: 'Рисунок' }, en: { writer: 'Document', calc: 'Spreadsheet', impress: 'Presentation', draw: 'Drawing' } };
+	function ora() {
+		var f = window.postMobileMessage;
+		if (typeof f !== 'function' || f.thNom) return;
+		var g = function (m) {
+			try {
+				if (typeof m === 'string' && m.indexOf('newdoc ') === 0 && m.indexOf(' template=') < 0) {
+					var t = 'uz'; try { t = localStorage.getItem('thTil') || 'uz'; } catch (e) {}
+					var ty = (/(?:^| )type=(\w+)/.exec(m) || [])[1] || 'writer', n = (N[t] || N.uz)[ty];
+					if (n) m = m.replace(/ basename=\S*/, '') + ' basename=' + encodeURIComponent(n);
+				}
+			} catch (e) {}
+			return f.apply(this, arguments.length > 1 ? [m].concat([].slice.call(arguments, 1)) : [m]);
+		};
+		g.thNom = true;
+		try { window.postMobileMessage = g; } catch (e) {}
+	}
+	ora(); var k = 0, iv = setInterval(function () { ora(); if (++k > 60) clearInterval(iv); }, 500);
+})();

@@ -256,6 +256,30 @@ bir(r'auto path = Poco::Path\(Util::wide_string_to_string\(__wargv\[i\]\)\);(\s*
               + 'filenamesAndUrisToOpen.push_back({ path.getFileName(), pathToURI(path) });' + m.group(2)
               + '    if (filenamesAndUrisToOpen.empty())\n            mode = DocumentMode::STARTER;\n    }',
     'birinchi nusxa')
+# ---------- Yangi hujjat nomi (26.12.2026): «TextDocument (3).odt» o'rniga dastur tilidagi nom ----------
+# Sahifa yangi bo'sh hujjat so'raganda nomni o'zi yuboradi (basename), lekin manba uni inglizcha andoza nomi bilan almashtirib
+# qo'yar edi. Endi yuborilgan nom saqlanadi; nom kelmasa (yorliqdan «--new»), Windows tiliga qarab beriladi.
+# Manba kutilganidan farq qilsa, bu qism qo'yilmaydi va jurnalga yoziladi (yig'ish to'xtamaydi).
+def _x(s): return ''.join('\\x%02X' % b for b in s.encode('utf-8'))
+NOM_FN = ('// THE HISOBCHI: yangi bo\'sh hujjatning standart nomi (uz, ru, en).\n'
+    'static std::string thYangiNom(DocumentType type)\n{\n'
+    '    const bool uz = uiLanguage.rfind("uz", 0) == 0;\n    const bool ru = uiLanguage.rfind("ru", 0) == 0;\n'
+    '    switch (type)\n    {\n'
+    '        case DocumentType::TEXT: return uz ? "Hujjat" : ru ? "%s" : "Document";\n'
+    '        case DocumentType::SPREADSHEET: return uz ? "Jadval" : ru ? "%s" : "Spreadsheet";\n'
+    '        case DocumentType::PRESENTATION: return uz ? "Taqdimot" : ru ? "%s" : "Presentation";\n'
+    '        default: return uz ? "Chizma" : ru ? "%s" : "Drawing";\n'
+    '    }\n}\n\n') % (_x('Документ'), _x('Таблица'), _x('Презентация'), _x('Рисунок'))
+_a = 'static std::wstring new_document(DocumentType type,'
+_b = '        basename = Util::wide_string_to_string(templateBasename);\n'
+if t.count(_a) == 1 and t.count(_b) == 1 and 'static std::string uiLanguage' in t and t.index('static std::string uiLanguage') < t.index(_a):
+    t = t.replace(_a, NOM_FN + _a, 1)
+    t = t.replace(_b, '        if (basename.empty() || basename == "Untitled")\n            basename = thYangiNom(type);\n', 1)
+    print('yangi hujjat nomi: dastur tilida')
+else:
+    print('OGOHLANTIRISH: yangi hujjat nomi qismi qo\'yilmadi (manba o\'zgargan): %d, %d' % (t.count(_a), t.count(_b)))
+
+
 open(p, 'w', encoding='utf-8', newline='').write(t)
 print('yorliq: --new parametri qo\'shildi')
 thpdf_qosh()

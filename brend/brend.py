@@ -343,6 +343,23 @@ if os.path.isdir(os.path.join(_rel, 'program')) and os.path.isdir(_rr):
 else:
     raise SystemExit("XATO: program yoki share/registry topilmadi — yadro tili qo'shilmadi")
 
+# ---------- 5d. Varaqlar qatori (26.12.2026): boshlang'ich sahifa varag'ining nomi dasturda tanlangan tilda ----------
+# Dastur bu nomni Windows tilida yuboradi (ruscha Windows'da «Старт»), dastur tili esa boshqa bo'lishi mumkin.
+_ts = os.path.join(COOL, 'qtapp-tabstrip.js')
+if os.path.isfile(_ts):
+    _t = rd(_ts)
+    _a1 = "title.textContent = t.title || untitledText;"
+    if 'thBosh' not in _t and _t.count(_a1) == 1:
+        _fn = ("\tfunction thBosh(t) {\n\t\tif (!t || t.docType !== 'starter') return t ? t.title : '';\n\t\tvar l = '';\n"
+               "\t\ttry { l = localStorage.getItem('thTil') || ''; } catch (e) {}\n"
+               "\t\treturn { uz: 'Boş sahifa', kr: 'Бош саҳифа', ru: 'Главная', en: 'Home' }[l] || t.title;\n\t}\n")
+        _a0 = "\tlet bridge = null;\n"
+        if _t.count(_a0) == 1:
+            _t = _t.replace(_a0, _fn + _a0, 1).replace(_a1, "title.textContent = thBosh(t) || untitledText;", 1)
+            wr(_ts, _t); plus('varaqlar qatori')
+        else: print("OGOHLANTIRISH: varaqlar qatori qo'yilmadi (manba o'zgargan)")
+    elif 'thBosh' not in _t: print("OGOHLANTIRISH: varaqlar qatori qo'yilmadi (manba o'zgargan)")
+
 # ---------- 6. Hisobot ----------
 qoldi = {}
 for r, d, fs in os.walk(COOL):
