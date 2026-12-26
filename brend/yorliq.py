@@ -29,10 +29,11 @@ static void thYangila()
             fayl = std::wstring(tmp) + L"THE-HISOBCHI-Office-yangi.exe";
         if (!fayl.empty() && URLDownloadToFileW(nullptr, yangisi.c_str(), fayl.c_str(), 0, nullptr) == S_OK)
         {
-            // 26.12.2026: o'rnatuvchi ochiq dasturni o'zi yopa olmay, «Попробовать снова» oynasida to'xtab qolar edi.
-            // Endi o'rnatuvchi 7 soniyadan keyin boshlanadi, dastur esa shu orada o'zi yopiladi (saqlanmagan hujjat bo'lsa so'raydi).
-            const std::wstring buyruq = L"/c ping -n 8 127.0.0.1 >nul & start \"\" \"" + fayl + L"\" /SILENT /CLOSEAPPLICATIONS /NOCANCEL";
-            ShellExecuteW(nullptr, L"open", L"cmd.exe", buyruq.c_str(), nullptr, SW_HIDE);
+            // 26–27.12.2026: o'rnatuvchi ochiq dasturni o'zi yopa olmay, «Попробовать снова» oynasida to'xtab qolar edi.
+            // Endi o'rnatuvchi ishga tushishi bilan dastur o'zi yopiladi (saqlanmagan hujjat bo'lsa so'raydi).
+            // O'rnatuvchi to'g'ridan-to'g'ri ochiladi: yashirin buyruq oynasi orqali ochilganda dastur o'rnatishdan keyin qayta ochilmadi.
+            ShellExecuteW(nullptr, L"open", fayl.c_str(), L"/SILENT /CLOSEAPPLICATIONS /NOCANCEL", nullptr, SW_SHOWNORMAL);
+            Sleep(300);
             EnumWindows([](HWND h, LPARAM pid) -> BOOL {
                 DWORD w = 0;
                 GetWindowThreadProcessId(h, &w);
