@@ -4,7 +4,7 @@
 (function () {
 	try {
 		var t = 'uz'; try { var v = localStorage.getItem('thTil'); if (v === 'ru' || v === 'uz' || v === 'kr' || v === 'en') t = v; } catch (e) {}
-		var L = { uz: 'uz', kr: 'uz', ru: 'ru', en: 'en-US' }[t], asl = URLSearchParams.prototype.get;
+		var L = { uz: 'uz', kr: 'uz-Cyrl-UZ', ru: 'ru', en: 'en-US' }[t], asl = URLSearchParams.prototype.get;
 		URLSearchParams.prototype.get = function (k) { return k === 'lang' ? L : asl.call(this, k); };
 		window.thYadroTil = L;
 	} catch (e) {}

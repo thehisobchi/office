@@ -288,7 +288,7 @@ var brandWebsiteURL = 'https://thehisobchi.uz/';
 # kompyuterda qo'lda qo'yilgan edi va 20.12 dagi yig'ishda tushib qoldi (Paste, Bold, Justified... inglizcha chiqdi) — endi manbada turadi.
 _told = open(os.path.join(HERE, 'til', 'toldirgich.js'), encoding='utf-8').read()
 _bj = "(function () {\n\t// begona tanishtiruv"
-if BJS.count(_bj) != 1 or 'URLSearchParams.prototype.get' not in _told or '"~Paste"' not in _told: raise SystemExit("XATO: tarjima to'ldirgich qo'yilmadi")
+if BJS.count(_bj) != 1 or "kr: 'uz-Cyrl-UZ'" not in _told or 'URLSearchParams.prototype.get' not in _told or '"~Paste"' not in _told: raise SystemExit("XATO: tarjima to'ldirgich qo'yilmadi")
 BJS = BJS.replace(_bj, _told + _bj, 1); plus("tarjima to'ldirgich")
 TH_VER = ('1.0.' + os.environ['GITHUB_RUN_NUMBER']) if os.environ.get('GITHUB_RUN_NUMBER', '').isdigit() else '0.0.0'
 BJS = BJS.replace('@@THV@@', TH_VER)
@@ -340,6 +340,14 @@ if os.path.isdir(os.path.join(_rel, 'program')) and os.path.isdir(_rr):
         shutil.copy(os.path.join(_yd, 'registry_%s.xcd' % _l), os.path.join(_rr, 'res', 'registry_%s.xcd' % _l))
         wr(os.path.join(_rr, 'Langpack-%s.xcd' % _l), _LP % _l)
         plus('yadro tili ' + _l, len(_mo))
+    # Kirillcha yadro (27.12.2026): lotincha tarjimadan o'girilgan nusxa (build/core_kirill.py); til belgisi uz-Cyrl-UZ, papkasi uz@cyrillic.
+    # Sinovda tasdiqlangan: kirillcha rejimda holat qatori, uslublar va muloqot oynalari kirillcha, lotincha rejim o'z holicha qoladi.
+    _mk = sorted(f for f in os.listdir(os.path.join(_yd, 'kr')) if f.endswith('.mo'))
+    if len(_mk) < 30: raise SystemExit("XATO: kirillcha yadro tarjimalari to'liq emas")
+    _dk = os.path.join(_res, 'uz@cyrillic', 'LC_MESSAGES'); os.makedirs(_dk, exist_ok=True)
+    for f in _mk: shutil.copy(os.path.join(_yd, 'kr', f), os.path.join(_dk, f))
+    wr(os.path.join(_rr, 'Langpack-uz-Cyrl-UZ.xcd'), _LP % 'uz-Cyrl-UZ')
+    plus('yadro tili kirill', len(_mk))
 else:
     raise SystemExit("XATO: program yoki share/registry topilmadi — yadro tili qo'shilmadi")
 
