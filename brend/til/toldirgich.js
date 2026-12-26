@@ -55,7 +55,7 @@
 })();
 /* Yangi bo'sh hujjat nomi dastur tilida: «TextDocument (3).odt» emas, «Hujjat (3).odt» / «Документ (3).odt» */
 (function () {
-	var N = { uz: { writer: 'Hujjat', calc: 'Jadval', impress: 'Taqdimot', draw: 'Chizma' }, kr: { writer: 'Ҳужжат', calc: 'Жадвал', impress: 'Тақдимот', draw: 'Чизма' }, ru: { writer: 'Документ', calc: 'Таблица', impress: 'Презентация', draw: 'Рисунок' }, en: { writer: 'Document', calc: 'Spreadsheet', impress: 'Presentation', draw: 'Drawing' } };
+	var N = { uz: { writer: 'Hujjat', calc: 'Jadval', impress: 'Taqdimot', draw: 'Çizma' }, kr: { writer: 'Ҳужжат', calc: 'Жадвал', impress: 'Тақдимот', draw: 'Чизма' }, ru: { writer: 'Документ', calc: 'Таблица', impress: 'Презентация', draw: 'Рисунок' }, en: { writer: 'Document', calc: 'Spreadsheet', impress: 'Presentation', draw: 'Drawing' } };
 	function ora() {
 		var f = window.postMobileMessage;
 		if (typeof f !== 'function' || f.thNom) return;

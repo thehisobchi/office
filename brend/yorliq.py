@@ -280,8 +280,8 @@ NOM_FN = ('// THE HISOBCHI: yangi bo\'sh hujjatning standart nomi (uz, ru, en).\
     '        case DocumentType::TEXT: return uz ? "Hujjat" : ru ? "%s" : "Document";\n'
     '        case DocumentType::SPREADSHEET: return uz ? "Jadval" : ru ? "%s" : "Spreadsheet";\n'
     '        case DocumentType::PRESENTATION: return uz ? "Taqdimot" : ru ? "%s" : "Presentation";\n'
-    '        default: return uz ? "Chizma" : ru ? "%s" : "Drawing";\n'
-    '    }\n}\n\n') % (_x('Документ'), _x('Таблица'), _x('Презентация'), _x('Рисунок'))
+    '        default: return uz ? "%s" : ru ? "%s" : "Drawing";\n'
+    '    }\n}\n\n') % (_x('Документ'), _x('Таблица'), _x('Презентация'), _x('Çizma'), _x('Рисунок'))
 _a = 'static std::wstring new_document(DocumentType type,'
 _b = '        basename = Util::wide_string_to_string(templateBasename);\n'
 if t.count(_a) == 1 and t.count(_b) == 1 and 'static std::string uiLanguage' in t and t.index('static std::string uiLanguage') < t.index(_a):
