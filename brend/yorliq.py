@@ -28,7 +28,19 @@ static void thYangila()
         if (GetTempPathW(MAX_PATH, tmp) > 0)
             fayl = std::wstring(tmp) + L"THE-HISOBCHI-Office-yangi.exe";
         if (!fayl.empty() && URLDownloadToFileW(nullptr, yangisi.c_str(), fayl.c_str(), 0, nullptr) == S_OK)
-            ShellExecuteW(nullptr, L"open", fayl.c_str(), L"/SILENT /CLOSEAPPLICATIONS /NOCANCEL", nullptr, SW_SHOWNORMAL);
+        {
+            // 26.12.2026: o'rnatuvchi ochiq dasturni o'zi yopa olmay, «Попробовать снова» oynasida to'xtab qolar edi.
+            // Endi o'rnatuvchi 7 soniyadan keyin boshlanadi, dastur esa shu orada o'zi yopiladi (saqlanmagan hujjat bo'lsa so'raydi).
+            const std::wstring buyruq = L"/c ping -n 8 127.0.0.1 >nul & start \"\" \"" + fayl + L"\" /SILENT /CLOSEAPPLICATIONS /NOCANCEL";
+            ShellExecuteW(nullptr, L"open", L"cmd.exe", buyruq.c_str(), nullptr, SW_HIDE);
+            EnumWindows([](HWND h, LPARAM pid) -> BOOL {
+                DWORD w = 0;
+                GetWindowThreadProcessId(h, &w);
+                if (w == static_cast<DWORD>(pid) && IsWindowVisible(h) && GetWindow(h, GW_OWNER) == nullptr)
+                    PostMessageW(h, WM_CLOSE, 0, 0);
+                return TRUE;
+            }, static_cast<LPARAM>(GetCurrentProcessId()));
+        }
         else
             ShellExecuteW(nullptr, L"open", manzil.c_str(), nullptr, nullptr, SW_SHOWNORMAL);
         ishda = false;
